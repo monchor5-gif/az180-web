@@ -150,7 +150,10 @@
     main { margin-left: var(--sidebar); padding: 0 calc(var(--sidebar) / 2) 100px 48px; }
 
     section { min-height: 100vh; padding-top: 80px; padding-bottom: 80px; }
-    section + section { border-top: 1px solid var(--gris-claro); }
+    /* Fondo alternado: crema algo más profundo en algunas secciones (misma paleta) */
+    :root { --bg-alt: rgb(236, 231, 215); }
+    #proyectos, #nosotros, #preguntas { background: var(--bg-alt); }
+    section + section { border-top: 0; }
 
     .section-label {
       font-size: 1.4rem;
