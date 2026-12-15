@@ -1235,9 +1235,9 @@
         <p class="hero-bajada">Diseñamos y construimos con un solo equipo, de la primera idea a la obra terminada.</p>
         <a href="conversemos/" class="link-cta" data-cta="portada">Conversemos tu proyecto</a>
         <p class="hero-prensa"><a href="#publicaciones">Revisa las publicaciones de nuestras obras</a></p>
-        <figure class="hero-foto" id="hero-slider" aria-roledescription="carrusel" aria-label="Obras y proyectos destacados">
+        <figure class="hero-foto" id="hero-slider" aria-roledescription="carrusel" aria-label="Interiores de nuestras casas">
           <div class="hero-slides">
-            <div class="hero-slide activo" role="button" tabindex="0" aria-label="Ver La Regalona"><img src="fotos/la-regalona/la-regalona-01.jpg" alt="La Regalona — proyecto de Azimut 180°, Río San Pedro, Valdivia" width="1600" height="900" fetchpriority="high"><span class="hero-leyenda">La Regalona · Río San Pedro, Valdivia</span></div>
+            <div class="hero-slide activo" role="button" tabindex="0" aria-label="Ver Casa Palenque"><img src="fotos/casa-palenque/casa-palenque-06.jpg" alt="Casa Palenque — Interior: sala de estar con vista al campo. Proyecto de Azimut 180°, Isla San Francisco, Valdivia" width="1600" height="900" fetchpriority="high"><span class="hero-leyenda">Casa Palenque · Isla San Francisco, Valdivia</span></div>
           </div>
           <div class="hero-dots" role="tablist" aria-label="Elegir foto"></div>
         </figure>
@@ -1565,28 +1565,31 @@ Diseñado como prototipo replicable, el Galpón Suite puede ensamblarse en cualq
     })
     .catch(err => { document.documentElement.classList.add('sin-datos'); console.warn('No se pudo cargar datos.json:', err); });
 
-  // ── Carrusel de portada: portadas de obras y proyectos ──────────
+  // ── Carrusel de portada: interiores de nuestras casas ──────────
+  const HERO_FOTOS = [{"foto": "fotos/casa-palenque/casa-palenque-06.jpg", "obra": "Casa Palenque", "desc": "Interior: sala de estar con vista al campo"}, {"foto": "fotos/la-regalona/la-regalona-03.jpg", "obra": "La Regalona", "desc": "Interior: cocina y escalera de madera"}, {"foto": "fotos/monte-chico/monte-chico-02.jpg", "obra": "Monte Chico", "desc": "Interior: dormitorio bajo la techumbre"}, {"foto": "fotos/galpon-suite/galpon-suite-03.jpg", "obra": "Galpón Suite", "desc": "Interior: sala de estar (imagen de proyecto)"}, {"foto": "fotos/casa-palenque/casa-palenque-02.jpg", "obra": "Casa Palenque", "desc": "Interior: cocina con vista al lago"}, {"foto": "fotos/la-regalona/la-regalona-04.jpg", "obra": "La Regalona", "desc": "Interior: sala de estar y comedor"}];
   function initHero(lista) {
     const cont = document.getElementById('hero-slider'); if (!cont) return;
-    const items = lista.filter(x => x.foto); if (items.length < 2) return;
-    const orden = items.slice(1).concat(items.slice(0, 1));   // parte por la 2.ª para no repetir la 1.ª obra que sigue abajo
     const caja = cont.querySelector('.hero-slides'), dots = cont.querySelector('.hero-dots');
     caja.textContent = ''; dots.textContent = '';
     const slides = [], botones = [];
-    orden.forEach((p, k) => {
+    HERO_FOTOS.forEach((h, k) => {
+      const p = lista.find(x => x.nombre === h.obra) || {};
+      const lugar = p.lugar || '';
       const sl = document.createElement('div');
       sl.className = 'hero-slide' + (k === 0 ? ' activo' : '');
-      sl.setAttribute('role', 'button'); sl.tabIndex = 0; sl.setAttribute('aria-label', 'Ver ' + p.nombre);
+      sl.setAttribute('role', 'button'); sl.tabIndex = 0; sl.setAttribute('aria-label', 'Ver ' + h.obra);
       const im = document.createElement('img');
-      im.src = p.foto; im.alt = p.nombre + ' — proyecto de Azimut 180°, ' + (p.lugar || ''); im.width = 1600; im.height = 900;
+      im.src = h.foto; im.alt = h.obra + ' — ' + h.desc + '. Proyecto de Azimut 180°' + (lugar ? ', ' + lugar : ''); im.width = 1600; im.height = 900;
       if (k === 0) im.setAttribute('fetchpriority', 'high'); else im.loading = 'lazy';
-      const ley = document.createElement('span'); ley.className = 'hero-leyenda'; ley.textContent = p.nombre + (p.lugar ? ' · ' + p.lugar : '');
+      const ley = document.createElement('span'); ley.className = 'hero-leyenda'; ley.textContent = h.obra + (lugar ? ' · ' + lugar : '');
       sl.append(im, ley);
-      sl.addEventListener('click', () => abrirPanel(p));
-      sl.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); abrirPanel(p); } });
+      if (p.nombre) {
+        sl.addEventListener('click', () => abrirPanel(p));
+        sl.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); abrirPanel(p); } });
+      }
       caja.appendChild(sl); slides.push(sl);
       const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab');
-      b.setAttribute('aria-label', 'Foto ' + (k + 1) + ': ' + p.nombre); b.setAttribute('aria-selected', k === 0 ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Foto ' + (k + 1) + ': ' + h.obra); b.setAttribute('aria-selected', k === 0 ? 'true' : 'false');
       b.addEventListener('click', () => { ir(k); reiniciar(); });
       dots.appendChild(b); botones.push(b);
     });
@@ -1596,17 +1599,13 @@ Diseñado como prototipo replicable, el Galpón Suite puede ensamblarse en cualq
       slides.forEach((s, i) => s.classList.toggle('activo', i === actual));
       botones.forEach((b, i) => b.setAttribute('aria-selected', i === actual ? 'true' : 'false'));
     }
-    function reiniciar() { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => ir(actual + 1), 5500); }
+    // Sigue rotando aunque se haga scroll; solo se detiene mientras el cursor está encima
+    function reiniciar() { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => ir(actual + 1), 4000); }
     cont.addEventListener('mouseenter', () => clearInterval(timer));
     cont.addEventListener('mouseleave', reiniciar);
     let x0 = null;
     caja.addEventListener('touchstart', ev => { x0 = ev.touches[0].clientX; }, { passive: true });
     caja.addEventListener('touchend', ev => { if (x0 === null) return; const dx = ev.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { ir(actual + (dx < 0 ? 1 : -1)); reiniciar(); } x0 = null; });
-    // Se pausa al salir de la pantalla (scroll) o al cambiar de pestaña; sigue al volver
-    let visible = true;
-    const parar = () => clearInterval(timer);
-    new IntersectionObserver(es => { visible = es[0].isIntersecting; visible && !document.hidden ? reiniciar() : parar(); }, { threshold: 0.25 }).observe(cont);
-    document.addEventListener('visibilitychange', () => { document.hidden || !visible ? parar() : reiniciar(); });
     reiniciar();
   }
 
