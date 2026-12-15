@@ -1568,7 +1568,7 @@ Diseñado como prototipo replicable, el Galpón Suite puede ensamblarse en cualq
     .catch(err => { document.documentElement.classList.add('sin-datos'); console.warn('No se pudo cargar datos.json:', err); });
 
   // ── Carrusel de portada: interiores de nuestras casas ──────────
-  const HERO_FOTOS = [{"foto": "fotos/casa-palenque/casa-palenque-06.jpg", "obra": "Casa Palenque", "desc": "Interior: sala de estar con vista al campo"}, {"foto": "fotos/la-regalona/la-regalona-03.jpg", "obra": "La Regalona", "desc": "Interior: cocina y escalera de madera"}, {"foto": "fotos/monte-chico/monte-chico-02.jpg", "obra": "Monte Chico", "desc": "Interior: dormitorio bajo la techumbre"}, {"foto": "fotos/casa-palenque/casa-palenque-02.jpg", "obra": "Casa Palenque", "desc": "Interior: cocina con vista al lago"}, {"foto": "fotos/la-regalona/la-regalona-04.jpg", "obra": "La Regalona", "desc": "Interior: sala de estar y comedor"}, {"foto": "fotos/casa-palenque/casa-palenque-07.jpg", "obra": "Casa Palenque", "desc": "Interior: cocina y escalera"}, {"foto": "fotos/la-regalona/la-regalona-05.jpg", "obra": "La Regalona", "desc": "Interior: escalera, estufa y altillo"}];
+  const HERO_FOTOS = [{"foto": "fotos/casa-palenque/casa-palenque-06.jpg", "obra": "Casa Palenque", "desc": "Interior: sala de estar con vista al campo"}, {"foto": "fotos/la-regalona/la-regalona-03.jpg", "obra": "La Regalona", "desc": "Interior: cocina y escalera de madera"}, {"foto": "fotos/monte-chico/monte-chico-02.jpg", "obra": "Monte Chico", "desc": "Interior: dormitorio bajo la techumbre"}, {"foto": "fotos/casa-palenque/casa-palenque-02.jpg", "obra": "Casa Palenque", "desc": "Interior: cocina con vista al lago"}, {"foto": "fotos/la-regalona/la-regalona-04.jpg", "obra": "La Regalona", "desc": "Interior: sala de estar y comedor"}, {"foto": "fotos/monte-chico/monte-chico-07.jpg", "obra": "Monte Chico", "desc": "Interior: sala de estar, cocina y altillo bajo vigas de madera y acero", "pos": "50% 62%"}, {"foto": "fotos/casa-palenque/casa-palenque-07.jpg", "obra": "Casa Palenque", "desc": "Interior: cocina y escalera"}, {"foto": "fotos/la-regalona/la-regalona-05.jpg", "obra": "La Regalona", "desc": "Interior: escalera, estufa y altillo"}];
   function initHero(lista) {
     const cont = document.getElementById('hero-slider'); if (!cont) return;
     const caja = cont.querySelector('.hero-slides'), dots = cont.querySelector('.hero-dots');
@@ -1581,7 +1581,7 @@ Diseñado como prototipo replicable, el Galpón Suite puede ensamblarse en cualq
       sl.className = 'hero-slide' + (k === 0 ? ' activo' : '');
       sl.setAttribute('role', 'button'); sl.tabIndex = 0; sl.setAttribute('aria-label', 'Ver ' + h.obra);
       const im = document.createElement('img');
-      im.src = h.foto; im.alt = h.obra + ' — ' + h.desc + '. Proyecto de Azimut 180°' + (lugar ? ', ' + lugar : ''); im.width = 1600; im.height = 900;
+      im.src = h.foto; im.alt = h.obra + ' — ' + h.desc + '. Proyecto de Azimut 180°' + (lugar ? ', ' + lugar : ''); im.width = 1600; im.height = 900; if (h.pos) im.style.objectPosition = h.pos;
       if (k === 0) im.setAttribute('fetchpriority', 'high'); else im.loading = 'lazy';
       const ley = document.createElement('span'); ley.className = 'hero-leyenda'; ley.textContent = h.obra + (lugar ? ' · ' + lugar : '');
       sl.append(im, ley);
