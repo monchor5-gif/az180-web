@@ -36,9 +36,9 @@
       --negro: #111;
       --gris: #55534c;          /* texto secundario: contraste ~7:1 sobre el fondo */
       --gris-suave: #6b675c;    /* texto terciario / placeholders: ~4,9:1 */
-      --t-micro: 0.72rem;       /* etiquetas en mayúsculas, pies, tags */
-      --t-small: 0.85rem;       /* datos secundarios: lugar, rol, correo, año */
-      --t-body: 0.95rem;        /* texto corrido, nombres, campos */
+      --t-micro: 0.78rem;       /* etiquetas en mayúsculas, pies, tags */
+      --t-small: 0.92rem;       /* datos secundarios: lugar, rol, correo, año */
+      --t-body: 1.02rem;        /* texto corrido, nombres, campos */
       --gris-claro: #d8d4c8;
       --sidebar: 340px;
     }
@@ -790,6 +790,19 @@
       .tc-btn, .tc-atras, .tc-vermas { min-height: 44px; display: inline-flex; align-items: center; }
       .tc-atras, .tc-vermas { padding-top: 0; padding-bottom: 0; }
     }
+  
+    /* ── Auditoría dic 2026: campos con recuadro blanco y borde visible ── */
+    .formulario-campo input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),
+    .formulario-campo textarea, .formulario-campo select {
+      background-color: #fff !important; border: 1px solid #8a8575 !important; border-radius: 3px;
+      padding: 11px 12px !important; color: #111;
+    }
+    .formulario-campo select { padding-right: 34px !important; background-position: right 12px center; }
+    .formulario-campo input::placeholder, .formulario-campo textarea::placeholder { color: #6b675c; opacity: 1; }
+    .formulario-campo input:focus, .formulario-campo textarea:focus, .formulario-campo select:focus {
+      border-color: #111 !important; outline: 2px solid rgba(17,17,17,.18); outline-offset: 1px;
+    }
+    .formulario-campo input:user-invalid, .formulario-campo select:user-invalid, .formulario-campo textarea:user-invalid { border-color: #b3402f !important; }
   </style>
 </head>
 <body>
