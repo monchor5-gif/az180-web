@@ -1171,6 +1171,11 @@
     footer { background: #1b1814; }
     footer p, footer a, footer .ct { color: #bdb6a2; }
     footer a:hover, footer .ct:hover { color: var(--verde-claro); }
+    /* Verde también en el contenido (todo lo que no es botón café) */
+    main a { transition: color .2s, border-color .2s; }
+    main a:not(.link-cta):not(.nav-cta):not(.publicacion):hover { color: var(--verde); }
+    .proyecto:hover .proyecto-nombre { color: var(--verde); }
+    .hero-prensa a:hover, .faq-item a:hover { text-decoration-color: var(--verde); }
 
     /* Franjas de borde a borde y cierre oscuro (portada) */
     @media (min-width: 901px) {
@@ -1181,6 +1186,7 @@
     #contacto { background: var(--oscuro); color: #ece6d4; }
     #contacto * { color: inherit; }
     #contacto a:hover, #contacto .ct:hover { color: var(--verde-claro); }
+    #contacto a:not(.link-cta):hover { color: var(--verde-claro); }
     #contacto .link-cta { background:#f5f1e5; color: var(--oscuro); }
     #contacto .link-cta:hover { background: var(--verde-claro); color: var(--oscuro); }
   </style>

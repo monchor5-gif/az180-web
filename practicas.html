@@ -433,6 +433,11 @@
     footer { background: #1b1814; }
     footer p, footer a, footer .ct { color: #bdb6a2; }
     footer a:hover, footer .ct:hover { color: var(--verde-claro); }
+    /* Verde también en el contenido (todo lo que no es botón café) */
+    main a { transition: color .2s, border-color .2s; }
+    main a:not(.link-cta):not(.nav-cta):not(.publicacion):hover { color: var(--verde); }
+    .proyecto:hover .proyecto-nombre { color: var(--verde); }
+    .hero-prensa a:hover, .faq-item a:hover { text-decoration-color: var(--verde); }
   </style>
 </head>
 <body>
