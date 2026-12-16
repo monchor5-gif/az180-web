@@ -1157,7 +1157,7 @@
     .sin-datos .estatico { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
   
     /* ── Acentos: madera (botones) y verde bosque (al pasar el mouse) ── */
-    :root { --acento:#7a4e32; --acento-osc:#5f3b25; --verde:#2e7d3a; --verde-claro:#b7cfa8; --oscuro:#25211b; }
+    :root { --acento:#86654b; --acento-osc:#6f5139; --verde:#2e7d3a; --verde-claro:#b7cfa8; --oscuro:#25211b; }
     ::selection { background:#cfdcc3; color:#111; }
     nav a::after { background: var(--verde); }
     nav a:hover, nav a.active { color: var(--verde); }
@@ -1170,14 +1170,15 @@
     .formulario button:hover, .formulario.proyecto button:hover, .formulario-gracias button:hover { background: var(--verde); border-color: var(--verde); color: #f5f1e5; }
     footer { background: #1b1814; }
     footer p, footer a, footer .ct { color: #bdb6a2; }
-    /* Negrita suave al pasar el mouse (sin mover el texto de lugar) */
-    nav a:not(.nav-cta):hover, .sociales a:hover, .ct:hover, .miembro-email:hover, .nav-mobile a:not(.nav-cta):hover, footer a:hover,
-    main a:not(.link-cta):not(.nav-cta):not(.publicacion):hover, .publicacion:hover .publicacion-titulo, .publicacion:hover .publicacion-medio,
-    .proyecto:hover .proyecto-nombre, .camino:hover .c-t { -webkit-text-stroke: 0.5px currentColor; }
+    /* Recuadro verde detrás al pasar el mouse (como los botones café) */
+    nav a:not(.nav-cta):hover, .sociales a:hover, .ct:hover, .miembro-email:hover, .nav-mobile a:not(.nav-cta):hover,
+    main a:not(.link-cta):not(.nav-cta):not(.publicacion):hover { background: var(--verde); color: #f5f1e5; box-shadow: 0 0 0 5px var(--verde); border-radius: 1px; }
+    nav a:not(.nav-cta):hover::after { opacity: 0; }
+    .publicacion:hover, .camino:hover { background: rgba(46,125,58,.10); }
+    footer a:hover, footer .ct:hover { background: var(--verde-claro); color: var(--oscuro); box-shadow: 0 0 0 5px var(--verde-claro); }
     footer a:hover, footer .ct:hover { color: var(--verde-claro); }
     /* Verde también en el contenido (todo lo que no es botón café) */
     main a { transition: color .2s, border-color .2s; }
-    main a:not(.link-cta):not(.nav-cta):not(.publicacion):hover { color: var(--verde); }
     .proyecto:hover .proyecto-nombre { color: var(--verde); }
     .hero-prensa a:hover, .faq-item a:hover { text-decoration-color: var(--verde); }
 
@@ -1190,7 +1191,7 @@
     #contacto { background: var(--oscuro); color: #ece6d4; }
     #contacto * { color: inherit; }
     #contacto a:hover, #contacto .ct:hover { color: var(--verde-claro); }
-    #contacto a:not(.link-cta):hover { color: var(--verde-claro); }
+    #contacto a:not(.link-cta):hover { background: var(--verde-claro); color: var(--oscuro); box-shadow: 0 0 0 5px var(--verde-claro); }
     #contacto .link-cta { background:#f5f1e5; color: var(--oscuro); }
     #contacto .link-cta:hover { background: var(--verde-claro); color: var(--oscuro); }
   </style>
@@ -1275,7 +1276,7 @@
     <div class="hero-grid fade-in">
       <div class="hero-cuerpo">
         <h1 class="hero-titulo">Arquitectura y construcción en madera.<br>En Valdivia y el sur de&nbsp;Chile.</h1>
-        <p class="hero-bajada">Diseñamos y construimos con un solo equipo, de la primera idea a la obra terminada.</p>
+        <p class="hero-bajada">Un solo equipo te acompaña desde la primera idea hasta la obra terminada.</p>
         <a href="conversemos/" class="link-cta" data-cta="portada">Conversemos tu proyecto</a>
         <figure class="hero-foto" id="hero-slider" aria-roledescription="carrusel" aria-label="Interiores de nuestras casas">
           <div class="hero-slides">
