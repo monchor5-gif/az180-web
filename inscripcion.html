@@ -416,6 +416,22 @@
     .wa-flotante:hover { transform: scale(1.06); }
     footer { padding-right: 96px; }
     @media (max-width: 900px) { footer { padding-right: 20px; padding-bottom: 88px; } }
+  
+    /* ── Acentos: madera (botones) y verde bosque (al pasar el mouse) ── */
+    :root { --acento:#7a4e32; --acento-osc:#5f3b25; --verde:#3f5b3a; --verde-claro:#b7cfa8; --oscuro:#25211b; }
+    ::selection { background:#cfdcc3; color:#111; }
+    nav a::after { background: var(--verde); }
+    nav a:hover, nav a.active { color: var(--verde); }
+    .sociales a:hover, .ct:hover, .contacto-persona-dato .ct:hover, .miembro-email:hover, .nav-mobile a:hover, .panel-cerrar:hover { color: var(--verde); }
+    .dato-valor a:hover, .contacto-persona-dato a:hover, .link-sec:hover { border-color: var(--verde); }
+    .publicacion:hover { opacity: 1; }
+    .publicacion:hover .publicacion-titulo, .publicacion:hover .publicacion-medio { color: var(--verde); }
+    .link-cta, nav a.nav-cta { background: var(--acento); color: #f5f1e5; }
+    .link-cta:hover, nav a.nav-cta:hover, nav a.nav-cta.active { background: var(--acento-osc); color: #f5f1e5; }
+    .formulario button:hover, .formulario.proyecto button:hover, .formulario-gracias button:hover { background: var(--verde); border-color: var(--verde); color: #f5f1e5; }
+    footer { background: #1b1814; }
+    footer p, footer a, footer .ct { color: #bdb6a2; }
+    footer a:hover, footer .ct:hover { color: var(--verde-claro); }
   </style>
 </head>
 <body>
