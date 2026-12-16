@@ -812,7 +812,7 @@
     @media (max-width: 900px) { footer { padding-right: 20px; padding-bottom: 88px; } }
   
     /* ── Acentos: madera (botones) y verde bosque (al pasar el mouse) ── */
-    :root { --acento:#86654b; --acento-osc:#6f5139; --verde:#2e7d3a; --verde-claro:#b7cfa8; --oscuro:#25211b; }
+    :root { --acento:#805a3e; --acento-osc:#67462f; --verde:#2e7d3a; --verde-claro:#b7cfa8; --oscuro:#25211b; }
     ::selection { background:#cfdcc3; color:#111; }
     nav a::after { background: var(--verde); }
     nav a:hover, nav a.active { color: var(--verde); }
@@ -825,15 +825,10 @@
     .formulario button:hover, .formulario.proyecto button:hover, .formulario-gracias button:hover { background: var(--verde); border-color: var(--verde); color: #f5f1e5; }
     footer { background: #1b1814; }
     footer p, footer a, footer .ct { color: #bdb6a2; }
-    /* Recuadro verde detrás al pasar el mouse (como los botones café) */
-    nav a:not(.nav-cta):hover, .sociales a:hover, .ct:hover, .miembro-email:hover, .nav-mobile a:not(.nav-cta):hover,
-    main a:not(.link-cta):not(.nav-cta):not(.publicacion):hover { background: var(--verde); color: #f5f1e5; box-shadow: 0 0 0 5px var(--verde); border-radius: 1px; }
-    nav a:not(.nav-cta):hover::after { opacity: 0; }
-    .publicacion:hover, .camino:hover { background: rgba(46,125,58,.10); }
-    footer a:hover, footer .ct:hover { background: var(--verde-claro); color: var(--oscuro); box-shadow: 0 0 0 5px var(--verde-claro); }
     footer a:hover, footer .ct:hover { color: var(--verde-claro); }
     /* Verde también en el contenido (todo lo que no es botón café) */
     main a { transition: color .2s, border-color .2s; }
+    main a:not(.link-cta):not(.nav-cta):not(.publicacion):hover { color: var(--verde); }
     .proyecto:hover .proyecto-nombre { color: var(--verde); }
     .camino:hover .c-t { color: var(--verde); }
     .hero-prensa a:hover, .faq-item a:hover { text-decoration-color: var(--verde); }
