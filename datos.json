@@ -278,5 +278,135 @@
     "direccion": "Av. Ramón Picarte 780, Oficina 303\nValdivia, Región de Los Ríos",
     "instagram": "https://www.instagram.com/az180.cl/",
     "instagram_handle": "@az180.cl"
+  },
+  "medidas": {
+    "fotos/casa-palenque/casa-palenque-01.jpg": [
+      1920,
+      1280
+    ],
+    "fotos/casa-palenque/casa-palenque-02.jpg": [
+      1920,
+      1290
+    ],
+    "fotos/casa-palenque/casa-palenque-03.jpg": [
+      1280,
+      1920
+    ],
+    "fotos/casa-palenque/casa-palenque-04.jpg": [
+      1280,
+      1920
+    ],
+    "fotos/casa-palenque/casa-palenque-05.jpg": [
+      1280,
+      1920
+    ],
+    "fotos/casa-palenque/casa-palenque-06.jpg": [
+      1920,
+      1358
+    ],
+    "fotos/casa-palenque/casa-palenque-07.jpg": [
+      1920,
+      1622
+    ],
+    "fotos/la-regalona/la-regalona-01.jpg": [
+      1920,
+      2244
+    ],
+    "fotos/la-regalona/la-regalona-02.jpg": [
+      1920,
+      1109
+    ],
+    "fotos/la-regalona/la-regalona-03.jpg": [
+      1920,
+      1181
+    ],
+    "fotos/la-regalona/la-regalona-04.jpg": [
+      1920,
+      1280
+    ],
+    "fotos/la-regalona/la-regalona-05.jpg": [
+      1338,
+      1920
+    ],
+    "fotos/la-regalona/la-regalona-06.jpg": [
+      1920,
+      1324
+    ],
+    "fotos/la-regalona/la-regalona-07.jpg": [
+      1920,
+      2281
+    ],
+    "fotos/monte-chico/monte-chico-01.jpg": [
+      1536,
+      1076
+    ],
+    "fotos/monte-chico/monte-chico-02.jpg": [
+      1920,
+      1439
+    ],
+    "fotos/monte-chico/monte-chico-03.jpg": [
+      1493,
+      1920
+    ],
+    "fotos/monte-chico/monte-chico-04.jpg": [
+      1920,
+      1440
+    ],
+    "fotos/monte-chico/monte-chico-05.jpg": [
+      1440,
+      1920
+    ],
+    "fotos/monte-chico/monte-chico-06.jpg": [
+      1920,
+      1439
+    ],
+    "fotos/monte-chico/monte-chico-07.jpg": [
+      1280,
+      1920
+    ],
+    "fotos/monte-chico/monte-chico-08.jpg": [
+      1920,
+      1439
+    ],
+    "fotos/monte-chico/monte-chico-09.jpg": [
+      1067,
+      1600
+    ],
+    "fotos/la-leneria/la-leneria-01.jpg": [
+      1280,
+      853
+    ],
+    "fotos/la-leneria/la-leneria-02.jpg": [
+      1262,
+      1107
+    ],
+    "fotos/la-leneria/la-leneria-03.jpg": [
+      1920,
+      1440
+    ],
+    "fotos/la-leneria/la-leneria-04.jpg": [
+      1920,
+      1440
+    ],
+    "fotos/la-leneria/la-leneria-05.jpg": [
+      1920,
+      1440
+    ],
+    "fotos/galpon-suite/galpon-suite-01.jpg": [
+      1920,
+      1280
+    ],
+    "fotos/galpon-suite/galpon-suite-02.jpg": [
+      1920,
+      1280
+    ],
+    "fotos/galpon-suite/galpon-suite-03.jpg": [
+      1920,
+      1280
+    ],
+    "fotos/galpon-suite/galpon-suite-04.jpg": [
+      1920,
+      1280
+    ]
   }
 }

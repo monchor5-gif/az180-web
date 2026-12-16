@@ -1437,7 +1437,8 @@ Diseñado como prototipo replicable, el Galpón Suite puede ensamblarse en cualq
       p.fotos.forEach((foto, i) => {
         const div = document.createElement('div');
         div.className = 'panel-mosaico-foto';
-        div.innerHTML = `<img src="${foto}" alt="${p.nombre} — Azimut 180°, arquitectura y construcción en madera, foto ${i+1}" loading="lazy">`;
+        const m = (window.__medidas || {})[foto];
+        div.innerHTML = `<img src="${foto}" alt="${p.nombre} — Azimut 180°, arquitectura y construcción en madera, foto ${i+1}" ${m ? `width="${m[0]}" height="${m[1]}" ` : ''}loading="lazy">`;
         mosaico.appendChild(div);
       });
     }
@@ -1550,6 +1551,7 @@ Diseñado como prototipo replicable, el Galpón Suite puede ensamblarse en cualq
   fetch('datos.json')
     .then(r => r.json())
     .then(data => {
+      window.__medidas = data.medidas || {};
       const listaP = document.getElementById('lista-proyectos'); listaP.textContent = '';
       data.proyectos.forEach((p, i) => listaP.appendChild(renderProyecto(p, i + 99)));
 
