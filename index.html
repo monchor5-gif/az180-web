@@ -1131,6 +1131,8 @@
     /* ── Auditoría dic 2026: portada, FAQ, WhatsApp flotante, contenido para buscadores ── */
     .hero-prensa { font-size: var(--t-small); color: var(--gris); margin-top: 22px; }
     .hero-prensa a { color: var(--negro); }
+    .hero-casaz { display: inline-block; margin: 12px 0 0 24px; color: var(--negro); border-bottom-color: var(--negro); }
+    @media (max-width: 900px) { .hero-casaz { display: table; margin: 14px 0 0; } }
     .hero-foto { margin: 36px 0 0; }
     .hero-slides { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 68vh; overflow: hidden; background: #e4dfd0; }
     .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; cursor: pointer; }
@@ -1226,6 +1228,7 @@
   </div>
 
   <nav>
+    <a href="casas/">casAZ</a>
     <a href="#obras" class="active">obras</a>
     <a href="#proyectos">proyectos</a>
     <a href="#publicaciones">publicaciones</a>
@@ -1263,6 +1266,7 @@
     <line x1="53.5" y1="48" x2="46.5" y2="55" stroke="#111" stroke-width="1.2" stroke-linecap="round"/>
     <text x="50" y="100" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="9" font-weight="400" letter-spacing="3" fill="#111">AZIMUT · 180°</text>
   </svg>
+  <a href="casas/">casAZ</a>
   <a href="#obras">obras</a>
   <a href="#proyectos">proyectos</a>
   <a href="#publicaciones">publicaciones</a>
@@ -1281,6 +1285,7 @@
         <h1 class="hero-titulo">Arquitectura y construcción en madera.<br>En Valdivia y el sur de&nbsp;Chile.</h1>
         <p class="hero-bajada">Un solo equipo te acompaña desde la primera idea hasta la obra terminada.</p>
         <a href="conversemos/" class="link-cta" data-cta="portada">Conversemos tu proyecto</a>
+        <a href="casas/" class="link-sec hero-casaz" data-cta="portada-casaz">Ver casas prediseñadas</a>
         <figure class="hero-foto" id="hero-slider" aria-roledescription="carrusel" aria-label="Interiores de nuestras casas">
           <div class="hero-slides">
             <div class="hero-slide activo" role="button" tabindex="0" aria-label="Ver Casa Palenque"><img src="fotos/casa-palenque/casa-palenque-06.jpg" alt="Casa Palenque — Interior: sala de estar con vista al campo. Proyecto de Azimut 180°, Isla San Francisco, Valdivia" width="1600" height="900" fetchpriority="high"><span class="hero-leyenda">Casa Palenque · Isla San Francisco, Valdivia</span></div>
