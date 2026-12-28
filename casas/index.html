@@ -804,6 +804,8 @@
     .cm-acciones { display: flex; align-items: center; gap: 16px 28px; flex-wrap: wrap; }
     .cm-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; }
     .cm-dos h3 { font-size: var(--t-body); font-weight: 600; margin-bottom: 8px; }
+    .cm-intro { font-size: var(--t-body); line-height: 1.6; color: var(--gris); max-width: 62ch; margin: -12px 0 32px; }
+    .cm-espec ul + h3 { margin-top: 32px; }
     .cm-dos li { list-style: none; padding: 11px 0; border-top: 1px solid var(--gris-claro); line-height: 1.45; }
     .cm .pasos { margin-bottom: 0; }
     .cm .pasos.cinco { grid-template-columns: repeat(5, 1fr); gap: 0 20px; }
@@ -914,6 +916,25 @@
     <p class="cm-nota">Imágenes referenciales. Haz clic en una imagen para verla más grande.</p>
   </section>
 
+  <section id="especificaciones">
+    <h2>Con qué se construye tu casa</h2>
+    <p class="cm-intro">Estas son las materialidades y terminaciones base, incluidas en el valor “desde” de cada casa. Si prefieres otras, las cotizamos contigo.</p>
+    <div class="cm-dos cm-espec">
+      <div>
+        <h3>Estructura</h3>
+        <ul><li>Madera en muros y techos</li><li>Pisos ventilados y aislados</li></ul>
+        <h3>Exterior</h3>
+        <ul><li>Fachada de madera ventilada (tipo Holzfassade, wood rainscreen)</li><li>Cubierta metálica prepintada de 0,5 mm</li></ul>
+        <h3>Eficiencia energética</h3>
+        <ul><li>Espacio chiflonera y aislación por sobre normativa</li><li>Ventanas termopanel, muro cortina y PVC de estándar europeo</li><li>Fachadas y cubiertas ventiladas</li><li>Calefacción: estufa a leña o pellet</li><li>Ventilaciones cruzadas y orientación eficiente</li></ul>
+      </div>
+      <div>
+        <h3>Interior</h3>
+        <ul><li>Piso de madera natural o de ingeniería</li><li>Muros y cielos en madera y/o volcanita pintada</li><li>Porcelanato, cerámicas con diseño y/o morteros de terminación</li><li>Muebles con cubierta de granito y cierre suave</li><li>Closets con puerta y mobiliario en obra</li><li>Grifería de calidad</li><li>Artefactos: horno, encimera, campana, lavaplatos, WC, ducha, vanitorios, espejos y luminarias</li></ul>
+      </div>
+    </div>
+  </section>
+
   <section id="incluye">
     <h2>Qué incluye el precio</h2>
     <div class="cm-dos">
@@ -991,8 +1012,8 @@ var CASAS = {
           exterior: 'tepa-exterior', interior: 'tepa-interior', plantas: [['tepa-planta', 'Planta']] }
       ] }
   ],
-  incluye: ['Arquitectura adaptada a tu terreno', 'Construcción llave en mano con supervisión en terreno', 'Terrazas de cada casa', 'Proyectos de estructura, sanitario y eléctrico', 'Entrega de la casa revisada en conjunto contigo'],
-  aparte: ['Terreno', 'Trámites municipales', 'Conexiones de servicios', 'Especialidades adicionales: se cotizan por separado, previa evaluación del caso']
+  incluye: ['Arquitectura adaptada a tu terreno', 'Construcción llave en mano con supervisión en terreno', 'Fundaciones para terreno de poca pendiente y buen suelo', 'Terrazas de cada casa', 'Proyectos de estructura, sanitario y eléctrico', 'Entrega de la casa revisada en conjunto contigo'],
+  aparte: ['Terreno', 'Fundaciones para mucha pendiente o mal suelo: se cotizan tras la visita técnica', 'Trámites municipales', 'Conexiones de servicios', 'Especialidades adicionales: se cotizan por separado, previa evaluación del caso']
 };
 var ICONOS = {
   murta: '<svg viewBox="90 15 405 335" fill="none" stroke="#111" aria-hidden="true"><path d="M138 340V162L262 34L386 162V340Z" stroke-width="10"/><path d="M95 192L138 155M386 157L485 248V340H390" stroke-width="4"/></svg>',
