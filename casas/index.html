@@ -751,37 +751,65 @@
     .cm-bajada { font-size: 1.2rem; font-weight: 300; line-height: 1.55; color: var(--gris); max-width: 54ch; margin-bottom: 28px; }
     .cm-marca { font-family: Cambria, Georgia, serif; font-size: 2.6rem; line-height: 1; color: #0b1144; margin-bottom: 28px; }
     .cm-marca b { font-weight: 700; }
-    .cm-modelo { padding: 48px 0 64px; border-top: 1px solid var(--negro); }
-    .cm-cab { display: grid; grid-template-columns: 130px 1fr auto; gap: 8px 28px; align-items: end; margin-bottom: 24px; }
-    .cm-cab svg { width: 130px; height: auto; display: block; }
-    .cm-cab h3 { white-space: nowrap; font-size: 2.1rem; font-weight: 300; line-height: 1.15; }
-    .cm-lema { color: var(--gris); margin-top: 4px; }
-    .cm-precio { font-size: 1.7rem; font-weight: 300; text-align: right; }
-    .cm-precio small { display: block; font-size: var(--t-small); font-weight: 400; color: var(--gris); }
-    .cm-desc { line-height: 1.65; color: var(--gris); max-width: 62ch; margin-bottom: 24px; }
-    .cm-etapas { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 16px; border: 1px solid var(--negro); }
-    .cm-etapas button { font: inherit; text-align: left; padding: 14px 18px; background: none; border: 0; color: var(--negro); cursor: pointer; }
+    main.cm { padding-right: 48px; }
+    .cm-modelo { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); background: #faf8f0; border: 1px solid var(--gris-claro); margin-bottom: 40px; }
+    .cm-galeria { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .cm-marco { position: relative; }
+    .cm-pista { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .cm-pista::-webkit-scrollbar { display: none; }
+    /* contain = la imagen se ve siempre completa, nunca recortada */
+    .cm-slide { flex: 0 0 100%; aspect-ratio: 16 / 9; scroll-snap-align: start; padding: 0; border: 0; background: none; cursor: zoom-in; display: block; }
+    .cm-slide img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .cm-slide.planta { padding: 14px 64px; }
+    .cm-slide:focus-visible, .cm-mini button:focus-visible, .cm-flecha:focus-visible, .cm-etapas button:focus-visible { outline: 3px solid var(--verde); outline-offset: -3px; }
+    .cm-chapas { position: absolute; bottom: 0; left: 0; background: #faf8f0; padding: 10px 18px 8px 16px; pointer-events: none; z-index: 2; }
+    .cm-chapas span { display: block; font-size: var(--t-small); color: var(--gris); }
+    .cm-chapas b { font-weight: 600; font-size: 1.25rem; color: var(--negro); }
+    .cm-flecha { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; background: rgba(17,17,17,.62); color: #fff; cursor: pointer; display: grid; place-items: center; z-index: 2; }
+    .cm-flecha:hover { background: #111; }
+    .cm-flecha.ant { left: 12px; } .cm-flecha.sig { right: 12px; }
+    .cm-mini { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 12px; margin-top: auto; }
+    .cm-mini button { font: inherit; font-size: var(--t-micro); color: var(--gris); background: none; border: 0; padding: 0 0 4px; border-bottom: 2px solid transparent; cursor: pointer; }
+    .cm-mini img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; display: block; margin-bottom: 5px; }
+    .cm-mini button[aria-current="true"] { color: var(--negro); border-bottom-color: var(--negro); }
+    .cm-info { padding: 24px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .cm-cab { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 16px; }
+    .cm-cab h3 { font-size: 1.75rem; font-weight: 300; line-height: 1.15; white-space: nowrap; }
+    .cm-cab svg { width: 68px; height: auto; display: block; }
+    .cm-lema { color: var(--gris); font-size: var(--t-small); grid-column: 1 / -1; }
+    .cm-desc { font-size: var(--t-small); line-height: 1.55; color: var(--gris); }
+    .cm-etapas { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--negro); }
+    .cm-etapas button { font: inherit; font-size: var(--t-small); padding: 9px 6px; background: none; border: 0; color: var(--negro); cursor: pointer; }
     .cm-etapas button + button { border-left: 1px solid var(--negro); }
-    .cm-etapas button small { display: block; font-size: var(--t-small); color: var(--gris); margin-top: 2px; }
     .cm-etapas button[aria-pressed="true"] { background: var(--oscuro); color: #f5f1e5; }
-    .cm-etapas button[aria-pressed="true"] small { color: #d8d4c8; }
-    .cm-etapas button:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
-    .cm-ext img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
-    .cm-medio { display: grid; grid-template-columns: 61.8fr 38.2fr; gap: 16px 32px; margin-top: 16px; align-items: stretch; }
-    .cm-medio img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .cm-datos div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--gris-claro); }
-    .cm-datos dt { color: var(--gris); }
-    .cm-datos dd { text-align: right; }
-    .cm-plantas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; margin: 40px 0 8px; }
-    .cm-plantas img { width: 100%; height: auto; max-height: 420px; object-fit: contain; object-position: left bottom; display: block; }
-    .cm-plantas figcaption, .cm-nota { font-size: var(--t-small); color: var(--gris); margin-top: 10px; }
-    .cm-nota { margin: 0 0 24px; }
+    .cm-datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .cm-datos div { display: flex; flex-direction: column-reverse; text-align: center; border: 1px solid var(--gris-claro); padding: 9px 2px; }
+    .cm-datos dd { white-space: nowrap; font-size: 1.35rem; font-weight: 300; line-height: 1.2; }
+    .cm-datos dt { font-size: var(--t-micro); color: var(--gris); }
+    .cm-info .cm-acciones { gap: 10px; margin-top: auto; }
+    .cm-info .link-cta { flex: 1; text-align: center; padding: 12px 10px; white-space: nowrap; }
+    .cm-ver { flex: 1; font: inherit; padding: 11px 10px; background: none; border: 1px solid var(--negro); color: var(--negro); cursor: pointer; white-space: nowrap; }
+    .cm-ver:hover { border-color: var(--verde); color: var(--verde); }
+    .cm-nota { font-size: var(--t-small); color: var(--gris); }
+    .cm-zoom { margin: auto; padding: 0; border: 0; background: #faf8f0; width: min(94vw, 1400px); }
+    .cm-zoom::backdrop { background: rgba(17,17,17,.8); }
+    .cm-zoom img { width: 100%; height: auto; max-height: 88vh; object-fit: contain; display: block; }
+    .cm-zoom button { position: absolute; top: 10px; right: 10px; font: inherit; font-size: var(--t-small); padding: 8px 14px; background: #111; color: #fff; border: 0; cursor: pointer; }
+    @media (max-width: 1400px) { .cm-modelo { grid-template-columns: minmax(0, 1fr); } }
+    @media (min-width: 1100px) and (max-width: 1400px) {
+      .cm-info { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; gap: 14px 32px; }
+      .cm-info > * { grid-column: 1; }
+      .cm-info .cm-datos { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
+      .cm-info .cm-acciones { grid-column: 2; grid-row: 4; }
+      .cm-info .cm-desc { grid-row: 3 / span 2; }
+    }
     .cm-acciones { display: flex; align-items: center; gap: 16px 28px; flex-wrap: wrap; }
     .cm-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; }
     .cm-dos h3 { font-size: var(--t-body); font-weight: 600; margin-bottom: 8px; }
     .cm-dos li { list-style: none; padding: 11px 0; border-top: 1px solid var(--gris-claro); line-height: 1.45; }
     .cm .pasos { margin-bottom: 0; }
     .cm .pasos.cinco { grid-template-columns: repeat(5, 1fr); gap: 0 20px; }
+    @media (max-width: 1240px) { .cm .pasos.cinco { grid-template-columns: repeat(3, 1fr); } }
     .cm-faq { max-width: 66ch; }
     .cm-faq details { border-top: 1px solid var(--gris-claro); padding: 16px 0; }
     .cm-faq summary { cursor: pointer; font-size: var(--t-body); }
@@ -789,11 +817,13 @@
     @media (max-width: 900px) {
       .cm section { padding: 44px 0; }
       .cm .cm-hero { padding-top: 20px; }
-      .cm-dos, .cm-medio { grid-template-columns: 1fr; }
-      .cm-cab { grid-template-columns: 84px 1fr; }
-      .cm-cab svg { width: 84px; }
-      .cm-precio { grid-column: 1 / -1; text-align: left; margin-top: 8px; }
-      .cm-plantas img { height: auto; }
+      main.cm { padding-right: 20px; }
+      .cm-dos { grid-template-columns: 1fr; }
+      .cm-info { padding: 18px 14px; }
+      .cm-mini { gap: 6px; padding: 8px; }
+      .cm-slide.planta { padding: 8px 44px; }
+      .cm-chapas { position: static; padding: 10px 14px 0; }
+      .cm-flecha { width: 38px; height: 38px; }
       .cm .pasos.cinco { grid-template-columns: 1fr 1fr; }
     }
   </style>
@@ -885,6 +915,7 @@
   <section id="modelos">
     <h2>Dos casas, tres tamaños</h2>
     <div id="cm-lista"></div>
+    <p class="cm-nota">Imágenes referenciales. Haz clic en una imagen para verla más grande.</p>
   </section>
 
   <section id="incluye">
@@ -943,20 +974,21 @@
 <script>
 /* ═══════════ DATOS EDITABLES ═══════════
    El total se calcula solo: construida × ufM2. Imágenes en casas/img/.
+   La primera planta es la que abre "Ver planta".
    Una casa con más de una versión muestra botones para elegir la etapa. */
 var CASAS = {
   ufM2: 35,
   notaPrecio: 'IVA incluido, según terminaciones',
   modelos: [
-    { nombre: 'Casa Murta', lema: 'Una casa que crece en dos etapas', icono: 'murta',
+    { nombre: 'Casa Murta', lema: 'Una casa que crece en dos etapas', icono: 'murta', pisos: '2',
       descripcion: 'Un volumen alto de dos aguas que aloja el altillo. Puedes partir con la casa base y ampliarla cuando la necesites.',
       versiones: [
         { nombre: 'Etapa 1 · Semilla', util: 61, construida: 68, terrazas: 16, dormitorios: '1', banos: '1', espacios: 'Estar, comedor, cocina, chiflonera y logia',
-          exterior: 'murta-semilla-exterior', interior: 'murta-semilla-interior', plantas: [['murta-semilla-planta-1', 'Planta primer piso'], ['murta-semilla-planta-2', 'Planta altillo']] },
+          exterior: 'murta-semilla-exterior', interior: 'murta-semilla-interior', plantas: [['murta-semilla-planta-1', 'Primer piso'], ['murta-semilla-planta-2', 'Altillo']] },
         { nombre: 'Etapa 2 · Brote', util: 92, construida: 104, terrazas: 16, dormitorios: '2', banos: '2', espacios: 'Estar, comedor, cocina, chiflonera, logia y altillo con estar y escritorio',
-          exterior: 'murta-brote-exterior', interior: 'murta-brote-interior', plantas: [['murta-brote-planta-1', 'Planta primer piso'], ['murta-brote-planta-2', 'Planta altillo']] }
+          exterior: 'murta-brote-exterior', interior: 'murta-brote-interior', plantas: [['murta-brote-planta-1', 'Primer piso'], ['murta-brote-planta-2', 'Altillo']] }
       ] },
-    { nombre: 'Casa Tepa', lema: 'Una casa completa desde el primer día', icono: 'tepa',
+    { nombre: 'Casa Tepa', lema: 'Una casa completa desde el primer día', icono: 'tepa', pisos: '1',
       descripcion: 'Una sola planta de dos aguas, con una lucarna central que lleva luz y altura al espacio común.',
       versiones: [
         { nombre: 'Un piso', util: 89, construida: 100, terrazas: 29, dormitorios: '2', banos: '1,5', espacios: 'Estar, comedor, cocina, chiflonera y logia',
@@ -975,38 +1007,53 @@ var ICONOS = {
   function el(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function img(n, alt){ var i = el('img'); i.src = 'img/' + n + '.webp'; i.alt = alt; return i; }
   function uf(v){ return fmt(v.construida * CASAS.ufM2) + ' UF'; }
+  var zoom = el('dialog', 'cm-zoom'), zi = el('img'), zc = el('button', '', 'Cerrar'); zc.type = 'button';
+  zoom.appendChild(zi); zoom.appendChild(zc); document.body.appendChild(zoom);
+  zoom.addEventListener('click', function(){ zoom.close(); });
+  var suave = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   var lista = document.getElementById('cm-lista');
   CASAS.modelos.forEach(function(m){
-    var a = el('article', 'cm-modelo'), cab = el('div', 'cm-cab'), ic = el('div'), t = el('div'), precio = el('p', 'cm-precio');
+    var a = el('article', 'cm-modelo'), gal = el('div', 'cm-galeria'), marco = el('div', 'cm-marco'), pista = el('div', 'cm-pista'), chapas = el('p', 'cm-chapas'), mini = el('div', 'cm-mini');
+    var info = el('div', 'cm-info'), cab = el('div', 'cm-cab'), t = el('div'), ic = el('div'), desc = el('p', 'cm-desc'), dl = el('dl', 'cm-datos'), botones = [];
+    var ac = el('div', 'cm-acciones'), plano = el('button', 'cm-ver', 'Ver planta'), w = el('a', 'link-cta', 'Consultar');
     a.id = m.icono; ic.innerHTML = ICONOS[m.icono];
-    t.appendChild(el('h3', '', m.nombre)); t.appendChild(el('p', 'cm-lema', m.lema));
-    cab.appendChild(ic); cab.appendChild(t); cab.appendChild(precio); a.appendChild(cab);
-    a.appendChild(el('p', 'cm-desc', m.descripcion));
-    var cuerpo = el('div'), w = el('a', 'link-cta', 'Consultar por ' + m.nombre), botones = [];
+    function actual(){ return Math.round(pista.scrollLeft / (pista.clientWidth || 1)); }
+    function ir(k){ var n = pista.children.length; pista.scrollTo({ left: ((k + n) % n) * pista.clientWidth, behavior: suave }); }
+    function marcar(){ var k = actual(); [].forEach.call(mini.children, function(b, i){ b.setAttribute('aria-current', i === k ? 'true' : 'false'); }); }
+    function flecha(c, d, txt, paso){ var b = el('button', 'cm-flecha ' + c); b.type = 'button'; b.setAttribute('aria-label', txt);
+      b.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="' + d + '"/></svg>';
+      b.addEventListener('click', function(){ ir(actual() + paso); }); return b; }
+    pista.addEventListener('scroll', marcar);
+    marco.appendChild(pista); marco.appendChild(flecha('ant', 'M11 3L5 9L11 15', 'Imagen anterior', -1)); marco.appendChild(flecha('sig', 'M7 3L13 9L7 15', 'Imagen siguiente', 1));
+    marco.appendChild(chapas); gal.appendChild(marco); gal.appendChild(mini);
     function ver(k){
-      var v = m.versiones[k], varias = m.versiones.length > 1, full = m.nombre + (varias ? ', ' + v.nombre : '');
-      precio.textContent = 'Desde ' + uf(v); precio.appendChild(el('small', '', CASAS.ufM2 + ' UF/m² · ' + CASAS.notaPrecio));
+      var v = m.versiones[k], full = m.nombre + (m.versiones.length > 1 ? ', ' + v.nombre : '');
       botones.forEach(function(b, i){ b.setAttribute('aria-pressed', i === k ? 'true' : 'false'); });
-      cuerpo.textContent = '';
-      var ext = el('div', 'cm-ext'); ext.appendChild(img(v.exterior, full + ': vista exterior')); cuerpo.appendChild(ext);
-      var med = el('div', 'cm-medio'), dl = el('dl', 'cm-datos'); med.appendChild(img(v.interior, full + ': interior'));
-      [['Superficie construida', v.construida + ' m²'], ['Superficie útil', v.util + ' m²'], ['Terrazas', v.terrazas + ' m²'], ['Dormitorios', v.dormitorios], ['Baños', v.banos], ['Espacios', v.espacios]].forEach(function(x){
+      chapas.textContent = '';
+      var c1 = el('span'), c2 = el('span'); c1.appendChild(el('b', '', 'Desde ' + uf(v))); c2.textContent = CASAS.ufM2 + ' UF/m², IVA incluido'; chapas.appendChild(c1); chapas.appendChild(c2);
+      pista.textContent = ''; mini.textContent = '';
+      [[v.exterior, 'Exterior'], [v.interior, 'Interior']].concat(v.plantas.map(function(x){ return [x[0], x[1], true]; })).forEach(function(x, i){
+        var s = el('button', 'cm-slide' + (x[2] ? ' planta' : '')), im = img(x[0], full + ': ' + x[1].toLowerCase()); s.type = 'button'; s.appendChild(im);
+        s.addEventListener('click', function(){ zi.src = im.src; zi.alt = im.alt; zoom.showModal(); }); pista.appendChild(s);
+        var b = el('button'); b.type = 'button'; b.appendChild(img(x[0], '')); b.appendChild(document.createTextNode(x[1])); b.addEventListener('click', function(){ ir(i); }); mini.appendChild(b);
+      });
+      pista.scrollLeft = 0; marcar();
+      desc.textContent = m.descripcion + ' Incluye ' + v.espacios.charAt(0).toLowerCase() + v.espacios.slice(1) + '.';
+      dl.textContent = '';
+      [['Construidos', v.construida + ' m²'], ['Útiles', v.util + ' m²'], ['Terrazas', v.terrazas + ' m²'], [v.dormitorios === '1' ? 'Dormitorio' : 'Dormitorios', v.dormitorios], [v.banos === '1' ? 'Baño' : 'Baños', v.banos], [m.pisos === '1' ? 'Piso' : 'Pisos', m.pisos]].forEach(function(x){
         var d = el('div'); d.appendChild(el('dt', '', x[0])); d.appendChild(el('dd', '', x[1])); dl.appendChild(d); });
-      med.appendChild(dl); cuerpo.appendChild(med);
-      var pl = el('div', 'cm-plantas');
-      v.plantas.forEach(function(x){ var f = el('figure'); f.appendChild(img(x[0], full + ': ' + x[1].toLowerCase())); f.appendChild(el('figcaption', '', x[1])); pl.appendChild(f); });
-      cuerpo.appendChild(pl);
       w.href = 'https://wa.me/56999982581?text=' + encodeURIComponent('Hola, vi en az180.cl la ' + full + ' (' + v.construida + ' m²) y quiero más información.');
     }
+    t.appendChild(el('h3', '', m.nombre)); cab.appendChild(t); cab.appendChild(ic); cab.appendChild(el('p', 'cm-lema', m.lema)); info.appendChild(cab);
     if (m.versiones.length > 1){
       var g = el('div', 'cm-etapas'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Etapa de ' + m.nombre);
-      m.versiones.forEach(function(v, k){ var b = el('button', '', v.nombre); b.type = 'button'; b.appendChild(el('small', '', v.construida + ' m² · desde ' + uf(v)));
-        b.addEventListener('click', function(){ ver(k); }); botones.push(b); g.appendChild(b); });
-      a.appendChild(g);
+      m.versiones.forEach(function(v, k){ var b = el('button', '', v.nombre); b.type = 'button'; b.addEventListener('click', function(){ ver(k); }); botones.push(b); g.appendChild(b); });
+      info.appendChild(g);
     }
-    ver(0); a.appendChild(cuerpo); a.appendChild(el('p', 'cm-nota', 'Imágenes referenciales.'));
-    w.target = '_blank'; w.rel = 'noopener noreferrer'; w.setAttribute('data-cta', 'casaz-' + m.icono);
-    var ac = el('div', 'cm-acciones'); ac.appendChild(w); a.appendChild(ac); lista.appendChild(a);
+    plano.type = 'button'; plano.addEventListener('click', function(){ ir(2); marco.scrollIntoView({ block: 'nearest', behavior: suave }); });
+    w.target = '_blank'; w.rel = 'noopener noreferrer'; w.setAttribute('data-cta', 'casaz-' + m.icono); w.setAttribute('aria-label', 'Consultar por ' + m.nombre);
+    ac.appendChild(plano); ac.appendChild(w); info.appendChild(desc); info.appendChild(dl); info.appendChild(ac);
+    a.appendChild(gal); a.appendChild(info); lista.appendChild(a); ver(0);
   });
   [['cm-si', CASAS.incluye], ['cm-no', CASAS.aparte]].forEach(function(x){ x[1].forEach(function(t){ document.getElementById(x[0]).appendChild(el('li', '', t)); }); });
 })();
