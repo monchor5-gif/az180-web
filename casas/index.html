@@ -879,7 +879,7 @@
     <h1>Casas prediseñadas para el sur.</h1>
     <p class="cm-bajada">Elige una casa ya proyectada por nuestra oficina. La adaptamos a tu terreno y la construimos llave en mano, con un valor por m² claro desde el primer día.</p>
     <a href="#modelos" class="link-cta" data-cta="casaz-ver-modelos">Ver las casas</a>
-    <p class="cm-aviso">Borrador interno. Por confirmar: si las 35 UF/m² incluyen IVA y si los totales se calculan sobre la superficie construida. Borrar este aviso antes de publicar.</p>
+    <p class="cm-aviso">Borrador interno. Por confirmar: si el total de la Etapa 2 de Casa Murta vale también para quien construye en dos etapas. Borrar este aviso antes de publicar.</p>
   </section>
 
   <section id="modelos">
@@ -946,7 +946,7 @@
    Una casa con más de una versión muestra botones para elegir la etapa. */
 var CASAS = {
   ufM2: 35,
-  notaPrecio: 'según terminaciones',
+  notaPrecio: 'IVA incluido, según terminaciones',
   modelos: [
     { nombre: 'Casa Murta', lema: 'Una casa que crece en dos etapas', icono: 'murta',
       descripcion: 'Un volumen alto de dos aguas que aloja el altillo. Puedes partir con la casa base y ampliarla cuando la necesites.',
@@ -963,7 +963,7 @@ var CASAS = {
           exterior: 'tepa-exterior', interior: 'tepa-interior', plantas: [['tepa-planta', 'Planta']] }
       ] }
   ],
-  incluye: ['Arquitectura adaptada a tu terreno', 'Construcción llave en mano con supervisión en terreno', 'Proyectos de estructura, sanitario y eléctrico', 'Entrega de la casa revisada en conjunto contigo'],
+  incluye: ['Arquitectura adaptada a tu terreno', 'Construcción llave en mano con supervisión en terreno', 'Terrazas de cada casa', 'Proyectos de estructura, sanitario y eléctrico', 'Entrega de la casa revisada en conjunto contigo'],
   aparte: ['Terreno', 'Trámites municipales', 'Conexiones de servicios', 'Especialidades adicionales: se cotizan por separado, previa evaluación del caso']
 };
 var ICONOS = {
@@ -973,7 +973,7 @@ var ICONOS = {
 (function(){
   var fmt = function(n){ return n.toLocaleString('es-CL', { useGrouping: 'always' }); };
   function el(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
-  function img(n, alt){ var i = el('img'); i.loading = 'lazy'; i.src = 'img/' + n + '.webp'; i.alt = alt; return i; }
+  function img(n, alt){ var i = el('img'); i.src = 'img/' + n + '.webp'; i.alt = alt; return i; }
   function uf(v){ return fmt(v.construida * CASAS.ufM2) + ' UF'; }
   var lista = document.getElementById('cm-lista');
   CASAS.modelos.forEach(function(m){
