@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Casas modelo llave en mano en el sur de Chile — Azimut 180°</title>
-  <meta name="description" content="Casas de madera ya diseñadas por Azimut 180°, con precio por m² conocido desde el inicio y entregadas llave en mano en Valdivia y el sur de Chile." />
+  <title>casAZ, casas prediseñadas para el sur — Azimut 180°</title>
+  <meta name="description" content="Casas prediseñadas por Azimut 180°, con valor por m² claro desde el primer día y construcción llave en mano en Valdivia y el sur de Chile. Conoce Casa Murta y Casa Tepa." />
   <!-- BORRADOR: quitar esta línea al publicar -->
   <meta name="robots" content="noindex, nofollow" />
   <link rel="canonical" href="https://az180.cl/casas/" />
@@ -23,9 +23,9 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-  <meta property="og:title" content="Casas modelo llave en mano en el sur de Chile — Azimut 180°" />
-  <meta property="og:description" content="Casas de madera ya diseñadas por Azimut 180°, con precio por m² conocido desde el inicio y entregadas llave en mano en Valdivia y el sur de Chile." />
-  <meta property="og:image" content="https://az180.cl/fotos/casa-palenque/casa-palenque-01.jpg" />
+  <meta property="og:title" content="casAZ, casas prediseñadas para el sur — Azimut 180°" />
+  <meta property="og:description" content="Casas prediseñadas por Azimut 180°, con valor por m² claro desde el primer día y construcción llave en mano en Valdivia y el sur de Chile. Conoce Casa Murta y Casa Tepa." />
+  <meta property="og:image" content="https://az180.cl/casas/img/tepa-exterior.webp" />
   <meta property="og:url" content="https://az180.cl/casas/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_CL" />
@@ -749,27 +749,39 @@
     .cm .cm-hero { padding: 56px 0 24px; }
     .cm-hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; letter-spacing: -0.02em; line-height: 1.12; max-width: 24ch; margin-bottom: 20px; }
     .cm-bajada { font-size: 1.2rem; font-weight: 300; line-height: 1.55; color: var(--gris); max-width: 54ch; margin-bottom: 28px; }
-    .cm-modelo { padding: 40px 0 56px; border-top: 1px solid var(--negro); }
-    .cm-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 32px; flex-wrap: wrap; margin-bottom: 24px; }
-    .cm-cab h3 { font-size: 1.6rem; font-weight: 300; }
-    .cm-precio { font-size: 1.6rem; font-weight: 300; }
-    .cm-precio small { font-size: var(--t-small); font-weight: 400; color: var(--gris); }
-    .cm-imgs { display: grid; grid-template-columns: 61.8fr 38.2fr; gap: 16px; }
-    .cm-img { height: 400px; background: #e4dfd0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .cm-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .cm-img.plano { background: #fff; }
-    .cm-img.plano img { object-fit: contain; }
-    .cm-img span { font-size: var(--t-small); color: var(--gris-suave); }
-    .cm-datos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 24px; margin: 24px 0; }
-    .cm-datos dt { font-size: var(--t-small); color: var(--gris); }
-    .cm-datos dd { font-size: 1.2rem; }
-    .cm-datos div { display: flex; flex-direction: column; gap: 2px; }
+    .cm-marca { font-family: Cambria, Georgia, serif; font-size: 2.6rem; line-height: 1; color: #0b1144; margin-bottom: 28px; }
+    .cm-marca b { font-weight: 700; }
+    .cm-modelo { padding: 48px 0 64px; border-top: 1px solid var(--negro); }
+    .cm-cab { display: grid; grid-template-columns: 130px 1fr auto; gap: 8px 28px; align-items: end; margin-bottom: 24px; }
+    .cm-cab svg { width: 130px; height: auto; display: block; }
+    .cm-cab h3 { font-size: 2.1rem; font-weight: 300; line-height: 1.15; }
+    .cm-lema { color: var(--gris); margin-top: 4px; }
+    .cm-precio { font-size: 1.7rem; font-weight: 300; text-align: right; }
+    .cm-precio small { display: block; font-size: var(--t-small); font-weight: 400; color: var(--gris); }
     .cm-desc { line-height: 1.65; color: var(--gris); max-width: 62ch; margin-bottom: 24px; }
+    .cm-etapas { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 16px; border: 1px solid var(--negro); }
+    .cm-etapas button { font: inherit; text-align: left; padding: 14px 18px; background: none; border: 0; color: var(--negro); cursor: pointer; }
+    .cm-etapas button + button { border-left: 1px solid var(--negro); }
+    .cm-etapas button small { display: block; font-size: var(--t-small); color: var(--gris); margin-top: 2px; }
+    .cm-etapas button[aria-pressed="true"] { background: var(--oscuro); color: #f5f1e5; }
+    .cm-etapas button[aria-pressed="true"] small { color: #d8d4c8; }
+    .cm-etapas button:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
+    .cm-ext img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .cm-medio { display: grid; grid-template-columns: 61.8fr 38.2fr; gap: 16px 32px; margin-top: 16px; align-items: stretch; }
+    .cm-medio img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cm-datos div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--gris-claro); }
+    .cm-datos dt { color: var(--gris); }
+    .cm-datos dd { text-align: right; }
+    .cm-plantas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; margin: 40px 0 8px; }
+    .cm-plantas img { width: 100%; height: 420px; object-fit: contain; object-position: left bottom; display: block; }
+    .cm-plantas figcaption, .cm-nota { font-size: var(--t-small); color: var(--gris); margin-top: 10px; }
+    .cm-nota { margin: 0 0 24px; }
     .cm-acciones { display: flex; align-items: center; gap: 16px 28px; flex-wrap: wrap; }
     .cm-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; }
     .cm-dos h3 { font-size: var(--t-body); font-weight: 600; margin-bottom: 8px; }
     .cm-dos li { list-style: none; padding: 11px 0; border-top: 1px solid var(--gris-claro); line-height: 1.45; }
     .cm .pasos { margin-bottom: 0; }
+    .cm .pasos.cinco { grid-template-columns: repeat(5, 1fr); gap: 0 20px; }
     .cm-faq { max-width: 66ch; }
     .cm-faq details { border-top: 1px solid var(--gris-claro); padding: 16px 0; }
     .cm-faq summary { cursor: pointer; font-size: var(--t-body); }
@@ -777,9 +789,12 @@
     @media (max-width: 900px) {
       .cm section { padding: 44px 0; }
       .cm .cm-hero { padding-top: 20px; }
-      .cm-imgs, .cm-dos { grid-template-columns: 1fr; }
-      .cm-img { height: auto; aspect-ratio: 4 / 3; }
-      .cm-datos { grid-template-columns: 1fr 1fr; gap: 16px 24px; }
+      .cm-dos, .cm-medio { grid-template-columns: 1fr; }
+      .cm-cab { grid-template-columns: 84px 1fr; }
+      .cm-cab svg { width: 84px; }
+      .cm-precio { grid-column: 1 / -1; text-align: left; margin-top: 8px; }
+      .cm-plantas img { height: auto; }
+      .cm .pasos.cinco { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
@@ -810,7 +825,7 @@
   </div>
 
   <nav>
-    <a href="./" class="active">casas modelo</a>
+    <a href="./" class="active">casAZ</a>
     <a href="../index.html#obras" >obras</a>
     <a href="../index.html#proyectos">proyectos</a>
     <a href="../index.html#publicaciones">publicaciones</a>
@@ -847,7 +862,7 @@
     <line x1="53.5" y1="48" x2="46.5" y2="55" stroke="#111" stroke-width="1.2" stroke-linecap="round"/>
     <text x="50" y="100" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="9" font-weight="400" letter-spacing="3" fill="#111">AZIMUT · 180°</text>
   </svg>
-  <a href="./">casas modelo</a>
+  <a href="./">casAZ</a>
   <a href="../index.html#obras">obras</a>
   <a href="../index.html#proyectos">proyectos</a>
   <a href="../index.html#publicaciones">publicaciones</a>
@@ -860,14 +875,15 @@
 <!-- ══ MAIN ══ -->
 <main class="cm">
   <section class="cm-hero">
-    <h1>Tu casa de madera, ya diseñada y llave en mano.</h1>
-    <p class="cm-bajada">Elige un modelo diseñado por nuestra oficina. Lo construimos en tu terreno con nuestro propio equipo y conoces desde el inicio su precio por m².</p>
-    <a href="#modelos" class="link-cta" data-cta="casas-ver-modelos">Ver los modelos</a>
-    <p class="cm-aviso">Borrador interno. Los nombres, superficies, programas y totales son ejemplos; el listado de qué incluye está por confirmar. Borrar este aviso antes de publicar.</p>
+    <p class="cm-marca">cas<b>AZ</b></p>
+    <h1>Casas prediseñadas para el sur.</h1>
+    <p class="cm-bajada">Elige una casa ya proyectada por nuestra oficina. La adaptamos a tu terreno y la construimos llave en mano, con un valor por m² claro desde el primer día.</p>
+    <a href="#modelos" class="link-cta" data-cta="casaz-ver-modelos">Ver las casas</a>
+    <p class="cm-aviso">Borrador interno. Por confirmar: valor por m² (el catálogo dice 38 UF, antes hablamos de 35), si incluye IVA y si los totales se calculan sobre la superficie construida. Borrar este aviso antes de publicar.</p>
   </section>
 
   <section id="modelos">
-    <h2>Modelos</h2>
+    <h2>Dos casas, tres tamaños</h2>
     <div id="cm-lista"></div>
   </section>
 
@@ -875,17 +891,18 @@
     <h2>Qué incluye el precio</h2>
     <div class="cm-dos">
       <div><h3>Incluido</h3><ul id="cm-si"></ul></div>
-      <div><h3>Se cotiza según tu terreno</h3><ul id="cm-no"></ul></div>
+      <div><h3>No incluido</h3><ul id="cm-no"></ul></div>
     </div>
   </section>
 
   <section id="proceso">
-    <h2>Cómo funciona</h2>
-    <div class="pasos">
-      <div class="paso"><b>01</b><h3>Eliges un modelo</h3><p>Nos cuentas dónde quieres construir y resolvemos tus dudas.</p></div>
-      <div class="paso"><b>02</b><h3>Revisamos tu terreno</h3><p>Vemos acceso, pendiente, orientación y servicios.</p></div>
-      <div class="paso"><b>03</b><h3>Cerramos el precio</h3><p>Recibes un presupuesto con la casa y las obras de tu terreno.</p></div>
-      <div class="paso"><b>04</b><h3>Construimos</h3><p>Te entregamos la casa terminada.</p></div>
+    <h2>De la firma a las llaves</h2>
+    <div class="pasos cinco">
+      <div class="paso"><b>01</b><h3>Visita técnica</h3><p>Recorremos tu terreno y analizamos su viabilidad.</p></div>
+      <div class="paso"><b>02</b><h3>Arquitectura</h3><p>Ajustamos la casa a tu terreno, orientación y normativa.</p></div>
+      <div class="paso"><b>03</b><h3>Especialidades</h3><p>Topografía, estructura, sanitario y eléctrico.</p></div>
+      <div class="paso"><b>04</b><h3>Construcción</h3><p>En terreno: controlamos avance y calidad.</p></div>
+      <div class="paso"><b>05</b><h3>Entrega</h3><p>Recorremos la casa contigo, punto por punto.</p></div>
     </div>
   </section>
 
@@ -893,15 +910,16 @@
     <h2>Preguntas frecuentes</h2>
     <div class="cm-faq">
       <details><summary>¿Necesito tener terreno?</summary><p>Para construir, sí. Si todavía lo estás buscando, escríbenos igual: te ayudamos a saber qué revisar antes de comprar.</p></details>
+      <details><summary>¿Puedo partir con una casa chica y ampliarla después?</summary><p>Sí, con Casa Murta. Está proyectada para construirse en dos etapas: parte con 68 m² y crece a 104 m².</p></details>
       <details><summary>¿En qué zonas construyen?</summary><p>Trabajamos desde Valdivia y en el sur de Chile.</p></details>
-      <details><summary>¿Y si ningún modelo me acomoda?</summary><p>También diseñamos casas a medida. Puedes partir con el <a href="../tu-casa/" data-cta="casas-tucasa">prediagnóstico de tu casa</a>.</p></details>
+      <details><summary>¿Y si ninguna casa me acomoda?</summary><p>También diseñamos casas a medida. Puedes partir con el <a href="../tu-casa/" data-cta="casaz-tucasa">prediagnóstico de tu casa</a>.</p></details>
     </div>
   </section>
 
   <section>
-    <h2>¿Te sirve uno de estos modelos?</h2>
+    <h2>¿Te imaginas en una de estas casas?</h2>
     <p class="cm-bajada">Cuéntanos dónde está tu terreno. Te respondemos en 1 día hábil.</p>
-    <a href="../conversemos/#casa" class="link-cta" data-cta="casas-cierre">Conversemos</a>
+    <a href="../conversemos/#casa" class="link-cta" data-cta="casaz-cierre">Conversemos</a>
   </section>
 </main>
 
@@ -924,44 +942,71 @@
 
 <script>
 /* ═══════════ DATOS EDITABLES ═══════════
-   Para agregar otro modelo, copia un bloque { … } completo.
-   El total se calcula solo: m2 × ufM2. Imagen vacía ('') = recuadro gris. */
+   El total se calcula solo: construida × ufM2. Imágenes en casas/img/.
+   Una casa con más de una versión muestra botones para elegir la etapa. */
 var CASAS = {
-  ufM2: 35,
-  notaPrecio: 'IVA por confirmar',
+  ufM2: 38,
+  notaPrecio: 'según terminaciones',
   modelos: [
-    { nombre: 'Modelo 1', m2: 80, dormitorios: 2, banos: 1, plazo: 'Por definir',
-      descripcion: 'Dos o tres líneas: para quién es esta casa, cómo se vive y qué la distingue.',
-      foto: '', plano: '' },
-    { nombre: 'Modelo 2', m2: 120, dormitorios: 3, banos: 2, plazo: 'Por definir',
-      descripcion: 'Dos o tres líneas: para quién es esta casa, cómo se vive y qué la distingue.',
-      foto: '', plano: '' }
+    { nombre: 'Casa Murta', lema: 'Una casa que crece en dos etapas', icono: 'murta',
+      descripcion: 'Un volumen alto de dos aguas que aloja el altillo. Puedes partir con la casa base y ampliarla cuando la necesites.',
+      versiones: [
+        { nombre: 'Etapa 1 · Semilla', util: 61, construida: 68, terrazas: 16, dormitorios: '1', banos: '1', espacios: 'Estar, comedor, cocina, chiflonera y logia',
+          exterior: 'murta-semilla-exterior', interior: 'murta-semilla-interior', plantas: [['murta-semilla-planta-1', 'Planta primer piso'], ['murta-semilla-planta-2', 'Planta altillo']] },
+        { nombre: 'Etapa 2 · Brote', util: 92, construida: 104, terrazas: 16, dormitorios: '2', banos: '2', espacios: 'Estar, comedor, cocina, chiflonera, logia y altillo con estar y escritorio',
+          exterior: 'murta-brote-exterior', interior: 'murta-brote-interior', plantas: [['murta-brote-planta-1', 'Planta primer piso'], ['murta-brote-planta-2', 'Planta altillo']] }
+      ] },
+    { nombre: 'Casa Tepa', lema: 'Una casa completa desde el primer día', icono: 'tepa',
+      descripcion: 'Una sola planta de dos aguas, con una lucarna central que lleva luz y altura al espacio común.',
+      versiones: [
+        { nombre: 'Un piso', util: 89, construida: 100, terrazas: 29, dormitorios: '2', banos: '1,5', espacios: 'Estar, comedor, cocina, chiflonera y logia',
+          exterior: 'tepa-exterior', interior: 'tepa-interior', plantas: [['tepa-planta', 'Planta']] }
+      ] }
   ],
-  incluye: ['Proyecto de arquitectura del modelo', 'Estructura y revestimientos', 'Aislación térmica', 'Puertas y ventanas', 'Instalaciones interiores de agua y electricidad', 'Baños y cocina terminados'],
-  aparte: ['Fundaciones especiales por pendiente o tipo de suelo', 'Conexión a servicios, pozo o fosa', 'Caminos y movimiento de tierra', 'Traslado a zonas alejadas', 'Permiso municipal y derechos']
+  incluye: ['Arquitectura adaptada a tu terreno', 'Construcción llave en mano con supervisión en terreno', 'Proyectos de estructura, sanitario y eléctrico', 'Entrega de la casa revisada en conjunto contigo'],
+  aparte: ['Terreno', 'Trámites municipales', 'Conexiones de servicios', 'Especialidades adicionales: se cotizan por separado, previa evaluación del caso']
+};
+var ICONOS = {
+  murta: '<svg viewBox="90 15 405 335" fill="none" stroke="#0b1144" aria-hidden="true"><path d="M138 340V162L262 34L386 162V340Z" stroke-width="10"/><path d="M95 192L138 155M386 157L485 248V340H390" stroke-width="4"/></svg>',
+  tepa: '<svg viewBox="22 40 536 280" fill="none" stroke="#0b1144" aria-hidden="true"><path d="M217 129L90 180V303H490V180L364 129M216 86L291 57L363 85" stroke-width="10"/><path d="M216 86V129M363 85V129M27 198L90 175M490 175L547 196M26 304H90M490 304H553" stroke-width="3"/></svg>'
 };
 (function(){
   var fmt = function(n){ return n.toLocaleString('es-CL', { useGrouping: 'always' }); };
   function el(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
-  function img(src, alt, c, vacio){ var d = el('div', c);
-    if (src){ var i = el('img'); i.src = src; i.alt = alt; i.loading = 'lazy'; d.appendChild(i); } else d.appendChild(el('span', '', vacio));
-    return d; }
+  function img(n, alt){ var i = el('img'); i.loading = 'lazy'; i.src = 'img/' + n + '.webp'; i.alt = alt; return i; }
+  function uf(v){ return fmt(v.construida * CASAS.ufM2) + ' UF'; }
   var lista = document.getElementById('cm-lista');
   CASAS.modelos.forEach(function(m){
-    var a = el('article', 'cm-modelo'), cab = el('div', 'cm-cab'), p = el('p', 'cm-precio', 'Desde ' + fmt(m.m2 * CASAS.ufM2) + ' UF ');
-    p.appendChild(el('small', '', CASAS.ufM2 + ' UF/m² · ' + CASAS.notaPrecio));
-    cab.appendChild(el('h3', '', m.nombre)); cab.appendChild(p); a.appendChild(cab);
-    var g = el('div', 'cm-imgs');
-    g.appendChild(img(m.foto, m.nombre + ', vista exterior', 'cm-img', 'Imagen exterior'));
-    g.appendChild(img(m.plano, m.nombre + ', planta', 'cm-img plano', 'Planta con medidas')); a.appendChild(g);
-    var dl = el('dl', 'cm-datos');
-    [['Superficie', m.m2 + ' m²'], ['Dormitorios', m.dormitorios], ['Baños', m.banos], ['Plazo de obra', m.plazo]].forEach(function(x){
-      var d = el('div'); d.appendChild(el('dt', '', x[0])); d.appendChild(el('dd', '', x[1])); dl.appendChild(d); });
-    a.appendChild(dl); a.appendChild(el('p', 'cm-desc', m.descripcion));
-    var ac = el('div', 'cm-acciones'), w = el('a', 'link-cta', 'Consultar por ' + m.nombre);
-    w.href = 'https://wa.me/56999982581?text=' + encodeURIComponent('Hola, vi en az180.cl la casa ' + m.nombre + ' (' + m.m2 + ' m²) y quiero más información.');
-    w.target = '_blank'; w.rel = 'noopener noreferrer'; w.setAttribute('data-cta', 'casas-' + m.nombre.toLowerCase().replace(/\s+/g, '-'));
-    ac.appendChild(w); a.appendChild(ac); lista.appendChild(a);
+    var a = el('article', 'cm-modelo'), cab = el('div', 'cm-cab'), ic = el('div'), t = el('div'), precio = el('p', 'cm-precio');
+    a.id = m.icono; ic.innerHTML = ICONOS[m.icono];
+    t.appendChild(el('h3', '', m.nombre)); t.appendChild(el('p', 'cm-lema', m.lema));
+    cab.appendChild(ic); cab.appendChild(t); cab.appendChild(precio); a.appendChild(cab);
+    a.appendChild(el('p', 'cm-desc', m.descripcion));
+    var cuerpo = el('div'), w = el('a', 'link-cta', 'Consultar por ' + m.nombre), botones = [];
+    function ver(k){
+      var v = m.versiones[k], varias = m.versiones.length > 1, full = m.nombre + (varias ? ', ' + v.nombre : '');
+      precio.textContent = 'Desde ' + uf(v); precio.appendChild(el('small', '', CASAS.ufM2 + ' UF/m² · ' + CASAS.notaPrecio));
+      botones.forEach(function(b, i){ b.setAttribute('aria-pressed', i === k ? 'true' : 'false'); });
+      cuerpo.textContent = '';
+      var ext = el('div', 'cm-ext'); ext.appendChild(img(v.exterior, full + ': vista exterior')); cuerpo.appendChild(ext);
+      var med = el('div', 'cm-medio'), dl = el('dl', 'cm-datos'); med.appendChild(img(v.interior, full + ': interior'));
+      [['Superficie construida', v.construida + ' m²'], ['Superficie útil', v.util + ' m²'], ['Terrazas', v.terrazas + ' m²'], ['Dormitorios', v.dormitorios], ['Baños', v.banos], ['Espacios', v.espacios]].forEach(function(x){
+        var d = el('div'); d.appendChild(el('dt', '', x[0])); d.appendChild(el('dd', '', x[1])); dl.appendChild(d); });
+      med.appendChild(dl); cuerpo.appendChild(med);
+      var pl = el('div', 'cm-plantas');
+      v.plantas.forEach(function(x){ var f = el('figure'); f.appendChild(img(x[0], full + ': ' + x[1].toLowerCase())); f.appendChild(el('figcaption', '', x[1])); pl.appendChild(f); });
+      cuerpo.appendChild(pl);
+      w.href = 'https://wa.me/56999982581?text=' + encodeURIComponent('Hola, vi en az180.cl la ' + full + ' (' + v.construida + ' m²) y quiero más información.');
+    }
+    if (m.versiones.length > 1){
+      var g = el('div', 'cm-etapas'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Etapa de ' + m.nombre);
+      m.versiones.forEach(function(v, k){ var b = el('button', '', v.nombre); b.type = 'button'; b.appendChild(el('small', '', v.construida + ' m² · desde ' + uf(v)));
+        b.addEventListener('click', function(){ ver(k); }); botones.push(b); g.appendChild(b); });
+      a.appendChild(g);
+    }
+    ver(0); a.appendChild(cuerpo); a.appendChild(el('p', 'cm-nota', 'Imágenes referenciales.'));
+    w.target = '_blank'; w.rel = 'noopener noreferrer'; w.setAttribute('data-cta', 'casaz-' + m.icono);
+    var ac = el('div', 'cm-acciones'); ac.appendChild(w); a.appendChild(ac); lista.appendChild(a);
   });
   [['cm-si', CASAS.incluye], ['cm-no', CASAS.aparte]].forEach(function(x){ x[1].forEach(function(t){ document.getElementById(x[0]).appendChild(el('li', '', t)); }); });
 })();
