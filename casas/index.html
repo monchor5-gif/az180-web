@@ -754,7 +754,7 @@
     .cm-modelo { padding: 48px 0 64px; border-top: 1px solid var(--negro); }
     .cm-cab { display: grid; grid-template-columns: 130px 1fr auto; gap: 8px 28px; align-items: end; margin-bottom: 24px; }
     .cm-cab svg { width: 130px; height: auto; display: block; }
-    .cm-cab h3 { font-size: 2.1rem; font-weight: 300; line-height: 1.15; }
+    .cm-cab h3 { white-space: nowrap; font-size: 2.1rem; font-weight: 300; line-height: 1.15; }
     .cm-lema { color: var(--gris); margin-top: 4px; }
     .cm-precio { font-size: 1.7rem; font-weight: 300; text-align: right; }
     .cm-precio small { display: block; font-size: var(--t-small); font-weight: 400; color: var(--gris); }
@@ -773,7 +773,7 @@
     .cm-datos dt { color: var(--gris); }
     .cm-datos dd { text-align: right; }
     .cm-plantas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; margin: 40px 0 8px; }
-    .cm-plantas img { width: 100%; height: 420px; object-fit: contain; object-position: left bottom; display: block; }
+    .cm-plantas img { width: 100%; height: auto; max-height: 420px; object-fit: contain; object-position: left bottom; display: block; }
     .cm-plantas figcaption, .cm-nota { font-size: var(--t-small); color: var(--gris); margin-top: 10px; }
     .cm-nota { margin: 0 0 24px; }
     .cm-acciones { display: flex; align-items: center; gap: 16px 28px; flex-wrap: wrap; }
