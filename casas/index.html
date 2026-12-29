@@ -761,6 +761,8 @@
     .cm-slide { flex: 0 0 100%; aspect-ratio: var(--prop, 16 / 9); scroll-snap-align: start; padding: 0; border: 0; background: none; cursor: zoom-in; display: block; }
     .cm-slide img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .cm-slide.planta { padding: 10px 56px; }
+    .cm-slide { clip-path: inset(0 1px 0 0); }
+    @media (min-width: 901px) { .precio-arriba .cm-slide.planta { padding-right: 216px; } }
     .cm-slide:focus-visible, .cm-mini button:focus-visible, .cm-flecha:focus-visible, .cm-etapas button:focus-visible { outline: 3px solid var(--verde); outline-offset: -3px; }
     .cm-chapas { position: absolute; bottom: 0; right: 0; text-align: right; background: #faf8f0; padding: 8px 14px 4px 16px; pointer-events: none; z-index: 2; }
     .precio-arriba .cm-chapas { top: 0; bottom: auto; padding: 5px 14px 8px 16px; }
@@ -1005,11 +1007,11 @@ var CASAS = {
         { nombre: 'Etapa 2 · Brote', util: 92, construida: 104, terrazas: 16, dormitorios: '2', banos: '2', espacios: 'Estar, comedor, cocina, chiflonera, logia y altillo con estar y escritorio',
           fotos: [['murta-brote-exterior', 'Exterior'], ['murta-brote-posterior', 'Posterior'], ['murta-lateral', 'Acceso'], ['murta-cocina', 'Cocina'], ['murta-dormitorio', 'Dormitorio']], plantas: [['murta-brote-planta-1', 'Primer piso'], ['murta-brote-planta-2', 'Altillo']] }
       ] },
-    { nombre: 'Casa Tepa', lema: 'Una casa completa desde el primer día', icono: 'tepa', pisos: '1',
+    { nombre: 'Casa Tepa', lema: 'Una casa completa desde el primer día', icono: 'tepa', pisos: '1', proporcion: '2 / 1', precioArriba: true,
       descripcion: 'Una sola planta de dos aguas, con una lucarna central que lleva luz y altura al espacio común.',
       versiones: [
         { nombre: 'Un piso', util: 89, construida: 100, terrazas: 29, dormitorios: '2', banos: '1,5', espacios: 'Estar, comedor, cocina, chiflonera y logia',
-          fotos: [['tepa-exterior', 'Exterior'], ['tepa-interior', 'Interior']], plantas: [['tepa-planta', 'Planta']] }
+          fotos: [['tepa-exterior', 'Exterior'], ['tepa-cocina', 'Cocina'], ['tepa-pasillo', 'Pasillo']], plantas: [['tepa-planta', 'Planta']] }
       ] }
   ],
   incluye: ['Arquitectura adaptada a tu terreno', 'Construcción llave en mano con supervisión en terreno', 'Fundaciones para terreno de poca pendiente y buen suelo', 'Terrazas de cada casa', 'Proyectos de estructura, sanitario y eléctrico', 'Entrega de la casa revisada en conjunto contigo'],
