@@ -758,17 +758,20 @@
     .cm-pista { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .cm-pista::-webkit-scrollbar { display: none; }
     /* contain = la imagen se ve siempre completa, nunca recortada */
-    .cm-slide { flex: 0 0 100%; aspect-ratio: 16 / 9; scroll-snap-align: start; padding: 0; border: 0; background: none; cursor: zoom-in; display: block; }
+    .cm-slide { flex: 0 0 100%; aspect-ratio: var(--prop, 16 / 9); scroll-snap-align: start; padding: 0; border: 0; background: none; cursor: zoom-in; display: block; }
     .cm-slide img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .cm-slide.planta { padding: 10px 56px; }
     .cm-slide:focus-visible, .cm-mini button:focus-visible, .cm-flecha:focus-visible, .cm-etapas button:focus-visible { outline: 3px solid var(--verde); outline-offset: -3px; }
     .cm-chapas { position: absolute; bottom: 0; right: 0; text-align: right; background: #faf8f0; padding: 8px 14px 4px 16px; pointer-events: none; z-index: 2; }
+    .precio-arriba .cm-chapas { top: 0; bottom: auto; padding: 5px 14px 8px 16px; }
     .cm-chapas span { display: block; font-size: var(--t-small); color: var(--gris); }
     .cm-chapas b { font-weight: 600; font-size: 1.15rem; color: var(--negro); }
     .cm-flecha { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border: 0; background: rgba(17,17,17,.55); color: #fff; cursor: pointer; display: grid; place-items: center; z-index: 2; }
     .cm-flecha:hover { background: #111; }
     .cm-flecha.ant { left: 0; } .cm-flecha.sig { right: 0; }
     .cm-mini { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; padding: 12px; }
+    .cm-mini.dos-filas { display: flex; flex-wrap: wrap; }
+    .cm-mini.dos-filas button { flex: 1 1 calc(100% / var(--col) - 10px); }
     .cm-mini button { font: inherit; font-size: var(--t-micro); color: var(--gris); background: none; border: 0; padding: 0 0 4px; border-bottom: 2px solid transparent; cursor: pointer; }
     .cm-mini img { width: 100%; height: 66px; object-fit: contain; display: block; margin-bottom: 5px; }
     .cm-mini button[aria-current="true"] { color: var(--negro); border-bottom-color: var(--negro); }
@@ -987,25 +990,26 @@
 
 <script>
 /* ═══════════ DATOS EDITABLES ═══════════
-   El total se calcula solo: construida × ufM2. Imágenes en casas/img/.
+   El total se calcula solo: construida × ufM2. Imágenes en casas/img/ (sin la extensión .webp).
+   proporcion = forma del recuadro de fotos; precioArriba = precio en la esquina superior.
    Una casa con más de una versión muestra botones para elegir la etapa. */
 var CASAS = {
   ufM2: 36,
   notaPrecio: 'IVA incluido, según terminaciones',
   modelos: [
-    { nombre: 'Casa Murta', lema: 'Una casa que crece en dos etapas', icono: 'murta', pisos: '2',
+    { nombre: 'Casa Murta', lema: 'Una casa que crece en dos etapas', icono: 'murta', pisos: '2', proporcion: '2 / 1', precioArriba: true,
       descripcion: 'Un volumen alto de dos aguas que aloja el altillo. Puedes partir con la casa base y ampliarla cuando la necesites.',
       versiones: [
         { nombre: 'Etapa 1 · Semilla', util: 61, construida: 68, terrazas: 16, dormitorios: '1', banos: '1', espacios: 'Estar, comedor, cocina, chiflonera y logia',
-          exterior: 'murta-semilla-exterior', interior: 'murta-semilla-interior', plantas: [['murta-semilla-planta-1', 'Primer piso'], ['murta-semilla-planta-2', 'Altillo']] },
+          fotos: [['murta-semilla-exterior', 'Exterior'], ['murta-lateral', 'Acceso'], ['murta-semilla-estar', 'Estar'], ['murta-cocina', 'Cocina'], ['murta-dormitorio', 'Dormitorio']], plantas: [['murta-semilla-planta-1', 'Primer piso'], ['murta-semilla-planta-2', 'Altillo']] },
         { nombre: 'Etapa 2 · Brote', util: 92, construida: 104, terrazas: 16, dormitorios: '2', banos: '2', espacios: 'Estar, comedor, cocina, chiflonera, logia y altillo con estar y escritorio',
-          exterior: 'murta-brote-exterior', interior: 'murta-brote-interior', plantas: [['murta-brote-planta-1', 'Primer piso'], ['murta-brote-planta-2', 'Altillo']] }
+          fotos: [['murta-brote-exterior', 'Exterior'], ['murta-lateral', 'Acceso'], ['murta-cocina', 'Cocina'], ['murta-dormitorio', 'Dormitorio']], plantas: [['murta-brote-planta-1', 'Primer piso'], ['murta-brote-planta-2', 'Altillo']] }
       ] },
     { nombre: 'Casa Tepa', lema: 'Una casa completa desde el primer día', icono: 'tepa', pisos: '1',
       descripcion: 'Una sola planta de dos aguas, con una lucarna central que lleva luz y altura al espacio común.',
       versiones: [
         { nombre: 'Un piso', util: 89, construida: 100, terrazas: 29, dormitorios: '2', banos: '1,5', espacios: 'Estar, comedor, cocina, chiflonera y logia',
-          exterior: 'tepa-exterior', interior: 'tepa-interior', plantas: [['tepa-planta', 'Planta']] }
+          fotos: [['tepa-exterior', 'Exterior'], ['tepa-interior', 'Interior']], plantas: [['tepa-planta', 'Planta']] }
       ] }
   ],
   incluye: ['Arquitectura adaptada a tu terreno', 'Construcción llave en mano con supervisión en terreno', 'Fundaciones para terreno de poca pendiente y buen suelo', 'Terrazas de cada casa', 'Proyectos de estructura, sanitario y eléctrico', 'Entrega de la casa revisada en conjunto contigo'],
@@ -1029,7 +1033,7 @@ var ICONOS = {
     var a = el('article', 'cm-modelo'), gal = el('div', 'cm-galeria'), marco = el('div', 'cm-marco'), pista = el('div', 'cm-pista'), chapas = el('p', 'cm-chapas'), mini = el('div', 'cm-mini');
     var info = el('div', 'cm-info'), cab = el('div', 'cm-cab'), t = el('div'), ic = el('div'), desc = el('p', 'cm-desc'), dl = el('dl', 'cm-datos'), botones = [];
     var ac = el('div', 'cm-acciones'), w = el('a', 'link-cta', 'Consultar');
-    a.id = m.icono; ic.innerHTML = ICONOS[m.icono];
+    a.id = m.icono; if (m.proporcion) a.style.setProperty('--prop', m.proporcion); if (m.precioArriba) a.classList.add('precio-arriba'); ic.innerHTML = ICONOS[m.icono];
     function actual(){ return Math.round(pista.scrollLeft / (pista.clientWidth || 1)); }
     function ir(k){ var n = pista.children.length; pista.scrollTo({ left: ((k + n) % n) * pista.clientWidth, behavior: suave }); }
     function marcar(){ var k = actual(); [].forEach.call(mini.children, function(b, i){ b.setAttribute('aria-current', i === k ? 'true' : 'false'); }); }
@@ -1045,12 +1049,12 @@ var ICONOS = {
       chapas.textContent = '';
       var c1 = el('span'), c2 = el('span'); c1.appendChild(el('b', '', 'Desde ' + uf(v))); c2.textContent = CASAS.ufM2 + ' UF/m², IVA incluido'; chapas.appendChild(c1); chapas.appendChild(c2);
       pista.textContent = ''; mini.textContent = '';
-      [[v.exterior, 'Exterior'], [v.interior, 'Interior']].concat(v.plantas.map(function(x){ return [x[0], x[1], true]; })).forEach(function(x, i){
+      v.fotos.concat(v.plantas.map(function(x){ return [x[0], x[1], true]; })).forEach(function(x, i){
         var s = el('button', 'cm-slide' + (x[2] ? ' planta' : '')), im = img(x[0], full + ': ' + x[1].toLowerCase()); s.type = 'button'; s.appendChild(im);
         s.addEventListener('click', function(){ zi.src = im.src; zi.alt = im.alt; zoom.showModal(); }); pista.appendChild(s);
         var b = el('button'); b.type = 'button'; b.appendChild(img(x[0], '')); b.appendChild(document.createTextNode(x[1])); b.addEventListener('click', function(){ ir(i); }); mini.appendChild(b);
       });
-      pista.scrollLeft = 0; marcar();
+      mini.classList.toggle('dos-filas', pista.children.length > 5); mini.style.setProperty('--col', Math.ceil(pista.children.length / 2)); pista.scrollLeft = 0; marcar();
       desc.textContent = m.descripcion + ' Incluye ' + v.espacios.charAt(0).toLowerCase() + v.espacios.slice(1) + '.';
       dl.textContent = '';
       [['Construidos', v.construida + ' m²'], ['Útiles', v.util + ' m²'], ['Terrazas', v.terrazas + ' m²'], [v.dormitorios === '1' ? 'Dormitorio' : 'Dormitorios', v.dormitorios], [v.banos === '1' ? 'Baño' : 'Baños', v.banos], [m.pisos === '1' ? 'Piso' : 'Pisos', m.pisos]].forEach(function(x){
