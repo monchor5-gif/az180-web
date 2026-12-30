@@ -774,7 +774,7 @@
     .cm-mini { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; padding: 12px; }
     .cm-mini.dos-filas { display: flex; flex-wrap: wrap; }
     .cm-mini.dos-filas button { flex: 1 1 calc(100% / var(--col) - 10px); }
-    .cm-mini button { font: inherit; font-size: var(--t-micro); color: var(--gris); background: none; border: 0; padding: 0 0 4px; border-bottom: 2px solid transparent; cursor: pointer; }
+    .cm-mini button { font: inherit; white-space: nowrap; font-size: var(--t-micro); color: var(--gris); background: none; border: 0; padding: 0 0 4px; border-bottom: 2px solid transparent; cursor: pointer; }
     .cm-mini img { width: 100%; height: 66px; object-fit: contain; display: block; margin-bottom: 5px; }
     .cm-mini button[aria-current="true"] { color: var(--negro); border-bottom-color: var(--negro); }
     .cm-info { padding: 22px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-width: 0; }
@@ -1005,7 +1005,7 @@ var CASAS = {
         { nombre: 'Etapa 1 · Semilla', util: 61, construida: 68, terrazas: 16, dormitorios: '1', banos: '1', espacios: 'Estar, comedor, cocina, chiflonera y logia',
           fotos: [['murta-semilla-exterior', 'Exterior'], ['murta-lateral', 'Acceso'], ['murta-semilla-estar', 'Estar'], ['murta-cocina', 'Cocina'], ['murta-dormitorio', 'Dormitorio']], plantas: [['murta-semilla-planta-1', 'Primer piso'], ['murta-semilla-planta-2', 'Altillo']] },
         { nombre: 'Etapa 2 · Brote', util: 92, construida: 104, terrazas: 16, dormitorios: '2', banos: '2', espacios: 'Estar, comedor, cocina, chiflonera, logia y altillo con estar y escritorio',
-          fotos: [['murta-brote-exterior', 'Exterior'], ['murta-brote-posterior', 'Posterior'], ['murta-lateral', 'Acceso'], ['murta-cocina', 'Cocina'], ['murta-dormitorio', 'Dormitorio']], plantas: [['murta-brote-planta-1', 'Primer piso'], ['murta-brote-planta-2', 'Altillo']] }
+          fotos: [['murta-brote-exterior', 'Exterior'], ['murta-brote-contexto', 'Contexto'], ['murta-brote-posterior', 'Posterior'], ['murta-lateral', 'Acceso'], ['murta-cocina', 'Cocina'], ['murta-dormitorio', 'Dormitorio']], plantas: [['murta-brote-planta-1', 'Primer piso'], ['murta-brote-planta-2', 'Altillo']] }
       ] },
     { nombre: 'Casa Tepa', lema: 'Una casa completa desde el primer día', icono: 'tepa', pisos: '1', proporcion: '2 / 1', precioArriba: true,
       descripcion: 'Una sola planta de dos aguas, con una lucarna central que lleva luz y altura al espacio común.',
