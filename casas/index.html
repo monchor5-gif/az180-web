@@ -1011,12 +1011,12 @@ var CASAS = {
   ufM2: 36,
   notaPrecio: 'IVA incluido, según terminaciones',
   modelos: [
-    { nombre: 'Casa Murta', lema: 'Una casa que crece en dos etapas', icono: 'murta', altillo: '1', proporcion: '2 / 1', precioArriba: true,
+    { nombre: 'Casa Murta', lema: 'Una casa que crece en dos etapas', icono: 'murta', proporcion: '2 / 1', precioArriba: true,
       descripcion: 'Un volumen alto de dos aguas que aloja el altillo. Puedes partir con la casa base y ampliarla cuando la necesites.',
       versiones: [
-        { nombre: 'Etapa 1 · Semilla', axo: 'axo-murta-semilla', util: 61, construida: 68, terrazas: 16, dormitorios: '1', banos: '1', espacios: 'Estar, comedor, cocina, chiflonera, logia y altillo con estar',
+        { nombre: 'Etapa 1 · Semilla', axo: 'axo-murta-semilla', util: 61, construida: 68, terrazas: 16, dormitorios: '1', banos: '1', altillo: 'Altillo / estar', espacios: 'Estar, comedor, cocina, chiflonera, logia y altillo con estar',
           fotos: [['murta-semilla-exterior', 'Exterior'], ['murta-lateral', 'Acceso'], ['murta-semilla-estar', 'Estar'], ['murta-cocina', 'Cocina'], ['murta-dormitorio', 'Dormitorio']], plantas: [['murta-semilla-planta-1', 'Primer piso'], ['murta-semilla-planta-2', 'Altillo']] },
-        { nombre: 'Etapa 2 · Brote', axo: 'axo-murta-brote', util: 92, construida: 104, terrazas: 16, dormitorios: '2', banos: '2', espacios: 'Estar, comedor, cocina, chiflonera, logia y altillo con dos estares',
+        { nombre: 'Etapa 2 · Brote', axo: 'axo-murta-brote', util: 92, construida: 104, terrazas: 16, dormitorios: '2', banos: '2', altillo: 'Altillo / 2 estares', espacios: 'Estar, comedor, cocina, chiflonera, logia y altillo con dos estares',
           fotos: [['murta-brote-exterior', 'Exterior'], ['murta-brote-contexto', 'Contexto'], ['murta-brote-posterior', 'Posterior'], ['murta-lateral', 'Acceso'], ['murta-cocina', 'Cocina'], ['murta-dormitorio', 'Dormitorio']], plantas: [['murta-brote-planta-1', 'Primer piso'], ['murta-brote-planta-2', 'Altillo']] }
       ] },
     { nombre: 'Casa Tepa', lema: 'Una casa completa desde el primer día', icono: 'tepa', pisos: '1', proporcion: '2 / 1', precioArriba: true,
@@ -1075,7 +1075,7 @@ var ICONOS = {
       mini.classList.toggle('dos-filas', pista.children.length > 5); mini.style.setProperty('--col', Math.ceil(pista.children.length / 2)); fotoVista = 0; pista.scrollLeft = 0; marcar();
       desc.textContent = m.descripcion + ' Incluye ' + v.espacios.charAt(0).toLowerCase() + v.espacios.slice(1) + '.';
       dl.textContent = '';
-      [['Construidos', v.construida + ' m²'], ['Útiles', v.util + ' m²'], ['Terrazas', v.terrazas + ' m²'], [v.dormitorios === '1' ? 'Dormitorio' : 'Dormitorios', v.dormitorios], [v.banos === '1' ? 'Baño' : 'Baños', v.banos], m.altillo ? ['Altillo', m.altillo] : [m.pisos === '1' ? 'Piso' : 'Pisos', m.pisos]].forEach(function(x){
+      [['Construidos', v.construida + ' m²'], ['Útiles', v.util + ' m²'], ['Terrazas', v.terrazas + ' m²'], [v.dormitorios === '1' ? 'Dormitorio' : 'Dormitorios', v.dormitorios], [v.banos === '1' ? 'Baño' : 'Baños', v.banos], v.altillo ? [v.altillo, '1'] : [m.pisos === '1' ? 'Piso' : 'Pisos', m.pisos]].forEach(function(x){
         var d = el('div'); d.appendChild(el('dt', '', x[0])); d.appendChild(el('dd', '', x[1])); dl.appendChild(d); });
       w.href = 'https://wa.me/56999982581?text=' + encodeURIComponent('Hola, vi en az180.cl la ' + full + ' (' + v.construida + ' m²) y quiero más información.');
     }
