@@ -818,7 +818,16 @@
     .cm-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; }
     .cm-dos h3 { font-size: var(--t-body); font-weight: 600; margin-bottom: 8px; }
     .cm-intro { font-size: var(--t-body); line-height: 1.6; color: var(--gris); max-width: 62ch; margin: -12px 0 32px; }
-    .cm-espec ul + h3 { margin-top: 32px; }
+    .cm > #especificaciones { max-width: 1240px; }
+    #especificaciones .cm-intro { margin-bottom: 48px; }
+    .cm-espec { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: 40px; }
+    .cm-espec > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+    .cm-espec h3 { font-size: 1.6rem; font-weight: 300; line-height: 1.2; letter-spacing: -0.01em; color: var(--acento); align-self: end; padding-bottom: 16px; }
+    .cm-espec ul { border-top: 3px solid var(--acento); padding-top: 20px; }
+    .cm-espec li { list-style: none; line-height: 1.45; color: var(--gris); margin-bottom: 16px; }
+    .cm-espec b { font-weight: 600; color: var(--negro); }
+    @media (max-width: 1240px) { .cm-espec { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; row-gap: 0; } .cm-espec > div { margin-bottom: 32px; } }
+    @media (max-width: 560px) { .cm-espec { grid-template-columns: 1fr; } }
     .cm-dos li { list-style: none; padding: 11px 0; border-top: 1px solid var(--gris-claro); line-height: 1.45; }
     .cm .pasos { margin-bottom: 0; }
     .cm .pasos.cinco { grid-template-columns: repeat(5, 1fr); gap: 0 20px; }
@@ -935,18 +944,22 @@
   <section id="especificaciones">
     <h2>Con qué se construye tu casa</h2>
     <p class="cm-intro">Estas son las materialidades y terminaciones base, incluidas en el valor “desde” de cada casa. Si prefieres otras, las cotizamos contigo.</p>
-    <div class="cm-dos cm-espec">
+    <div class="cm-espec">
       <div>
         <h3>Estructura</h3>
-        <ul><li>Madera en muros y techos</li><li>Pisos ventilados y aislados</li></ul>
+        <ul><li><b>Madera</b> en muros y techos</li><li><b>Pisos ventilados</b> y aislados</li></ul>
+      </div>
+      <div>
         <h3>Exterior</h3>
-        <ul><li>Fachada de madera ventilada (tipo Holzfassade, wood rainscreen)</li><li>Cubierta metálica prepintada de 0,5 mm</li></ul>
+        <ul><li><b>Fachada de madera ventilada</b> (tipo Holzfassade, wood rainscreen)</li><li><b>Cubierta metálica</b> prepintada de 0,5 mm</li></ul>
+      </div>
+      <div>
         <h3>Eficiencia energética</h3>
-        <ul><li>Espacio chiflonera y aislación por sobre normativa</li><li>Ventanas termopanel, muro cortina y PVC de estándar europeo</li><li>Fachadas y cubiertas ventiladas</li><li>Calefacción: estufa a leña o pellet</li><li>Ventilaciones cruzadas y orientación eficiente</li></ul>
+        <ul><li><b>Espacio chiflonera</b> y aislación por sobre normativa</li><li><b>Ventanas termopanel,</b> muro cortina y PVC de estándar europeo</li><li><b>Fachadas y cubiertas</b> ventiladas</li><li><b>Calefacción:</b> estufa a leña o pellet</li><li><b>Ventilaciones cruzadas</b> y orientación eficiente</li></ul>
       </div>
       <div>
         <h3>Interior</h3>
-        <ul><li>Piso de madera natural o de ingeniería</li><li>Muros y cielos en madera y/o volcanita pintada</li><li>Porcelanato, cerámicas con diseño y/o morteros de terminación</li><li>Muebles con cubierta de granito y cierre suave</li><li>Closets con puerta y mobiliario en obra</li><li>Grifería de calidad</li><li>Artefactos: horno, encimera, campana, lavaplatos, WC, ducha, vanitorios, espejos y luminarias</li></ul>
+        <ul><li><b>Piso de madera</b> natural o de ingeniería</li><li><b>Muros y cielos</b> en madera y/o volcanita pintada</li><li><b>Porcelanato, cerámicas</b> con diseño y/o morteros de terminación</li><li><b>Muebles</b> con cubierta de granito y cierre suave</li><li><b>Closets</b> con puerta y mobiliario en obra</li><li><b>Grifería</b> de calidad</li><li><b>Artefactos:</b> horno, encimera, campana, lavaplatos, WC, ducha, vanitorios, espejos y luminarias</li></ul>
       </div>
     </div>
   </section>
