@@ -805,10 +805,24 @@
     .cm-modelo:last-child { margin-bottom: 40px; }
     @media (max-width: 900px) { .cm-modelo:not(:last-child) { margin-bottom: 64px; } }
     .cm-nota { font-size: var(--t-small); color: var(--gris); }
-    .cm-zoom { margin: auto; padding: 0; border: 0; background: #faf8f0; width: min(94vw, 1400px); }
+    .cm-zoom { margin: auto; padding: 0; border: 0; background: #faf8f0; color: var(--negro); width: min(96vw, 1500px); max-width: none; height: 94vh; height: 94dvh; max-height: none; overflow: hidden; }
+    .cm-zoom[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
     .cm-zoom::backdrop { background: rgba(17,17,17,.8); }
-    .cm-zoom img { width: 100%; height: auto; max-height: 88vh; object-fit: contain; display: block; }
-    .cm-zoom button { position: absolute; top: 10px; right: 10px; font: inherit; font-size: var(--t-small); padding: 8px 14px; background: #111; color: #fff; border: 0; cursor: pointer; }
+    .cm-zoom-barra { display: flex; align-items: center; gap: 16px; padding: 10px 10px 10px 18px; }
+    .cm-zoom-barra p { flex: 1; min-width: 0; font-size: var(--t-small); line-height: 1.35; }
+    .cm-zoom-barra span { font-size: var(--t-small); color: var(--gris); white-space: nowrap; }
+    .cm-zoom-cerrar { font: inherit; font-size: var(--t-small); padding: 8px 14px; background: var(--acento); color: #fff; border: 0; cursor: pointer; }
+    .cm-zoom-cerrar:hover { background: var(--acento-osc); }
+    .cm-zoom-marco { position: relative; display: grid; place-items: center; min-height: 0; padding: 0 0 14px; touch-action: pan-y pinch-zoom; }
+    .cm-zoom-marco img { position: absolute; inset: 0 0 14px; margin: auto; max-width: 100%; max-height: calc(100% - 14px); display: block; user-select: none; -webkit-user-drag: none; }
+    .cm-zoom .cm-flecha { width: 48px; height: 64px; }
+    .cm-zoom button:focus-visible { outline: 3px solid var(--verde); outline-offset: -3px; }
+    @media (max-width: 900px) and (orientation: portrait) {
+      .cm-zoom { height: min(94vh, 138vw); }
+      .cm-zoom-marco img { inset: 0 0 64px; max-height: calc(100% - 64px); }
+      .cm-zoom .cm-flecha { top: auto; bottom: 0; transform: none; width: 50%; height: 52px; background: none; color: var(--negro); border-top: 1px solid var(--gris-claro); }
+      .cm-zoom .cm-flecha.sig { border-left: 1px solid var(--gris-claro); }
+    }
     @media (max-width: 1220px) {
       .cm-modelo { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
       .cm-galeria { order: -1; }
@@ -938,7 +952,7 @@
 
   <section id="modelos" aria-label="Modelos">
     <div id="cm-lista"></div>
-    <p class="cm-nota">Imágenes referenciales. Haz clic en una imagen para verla más grande.</p>
+    <p class="cm-nota">Imágenes referenciales. Haz clic en una imagen para verlas todas en grande.</p>
   </section>
 
   <section id="especificaciones">
@@ -1053,9 +1067,26 @@ var ICONOS = {
   function el(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function img(n, alt){ var i = el('img'); i.src = 'img/' + n + '.webp'; i.alt = alt; return i; }
   function uf(v){ return fmt(v.construida * CASAS.ufM2) + ' UF'; }
-  var zoom = el('dialog', 'cm-zoom'), zi = el('img'), zc = el('button', '', 'Cerrar'); zc.type = 'button';
-  zoom.appendChild(zi); zoom.appendChild(zc); document.body.appendChild(zoom);
-  zoom.addEventListener('click', function(){ zoom.close(); });
+  /* Visor grande: recorre todas las imágenes de la casa con flechas, teclado o deslizando el dedo */
+  function boton(c, d, txt, fn){ var b = el('button', 'cm-flecha ' + c); b.type = 'button'; b.setAttribute('aria-label', txt);
+    b.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="' + d + '"/></svg>';
+    b.addEventListener('click', fn); return b; }
+  var ANT = 'M11 3L5 9L11 15', SIG = 'M7 3L13 9L7 15';
+  var zoom = el('dialog', 'cm-zoom'), zb = el('div', 'cm-zoom-barra'), zt = el('p'), zn = el('span'), zc = el('button', 'cm-zoom-cerrar', 'Cerrar'), zm = el('div', 'cm-zoom-marco'), zi = el('img');
+  var fotos = [], zk = 0, alCerrar = null, x0 = null;
+  function zver(k){ zk = (k + fotos.length) % fotos.length; var f = fotos[zk]; zi.src = f.src; zi.alt = f.alt; zt.textContent = f.titulo; zn.textContent = (zk + 1) + ' de ' + fotos.length;
+    [1, -1].forEach(function(d){ new Image().src = fotos[(zk + d + fotos.length) % fotos.length].src; }); }
+  function abrirZoom(lista, k, fin){ fotos = lista; alCerrar = fin; zver(k); zoom.showModal(); }
+  zc.type = 'button'; zoom.setAttribute('aria-label', 'Imágenes de la casa'); zt.setAttribute('aria-live', 'polite');
+  zb.appendChild(zt); zb.appendChild(zn); zb.appendChild(zc); zm.appendChild(zi);
+  zm.appendChild(boton('ant', ANT, 'Imagen anterior', function(){ zver(zk - 1); })); zm.appendChild(boton('sig', SIG, 'Imagen siguiente', function(){ zver(zk + 1); }));
+  zoom.appendChild(zb); zoom.appendChild(zm); document.body.appendChild(zoom);
+  zc.addEventListener('click', function(){ zoom.close(); });
+  zoom.addEventListener('click', function(e){ if (e.target === zoom || e.target === zm) zoom.close(); });
+  zoom.addEventListener('close', function(){ if (alCerrar) alCerrar(zk); });
+  zoom.addEventListener('keydown', function(e){ if (e.key === 'ArrowLeft' || e.key === 'ArrowRight'){ e.preventDefault(); zver(zk + (e.key === 'ArrowRight' ? 1 : -1)); } });
+  zm.addEventListener('touchstart', function(e){ x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  zm.addEventListener('touchend', function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 45) zver(zk + (dx < 0 ? 1 : -1)); }, { passive: true });
   var suave = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   var lista = document.getElementById('cm-lista'), axos = document.getElementById('cm-axos');
   CASAS.modelos.forEach(function(m){
@@ -1066,25 +1097,23 @@ var ICONOS = {
     function actual(){ return Math.round(pista.scrollLeft / (pista.clientWidth || 1)); }
     function ir(k){ var n = pista.children.length; pista.scrollTo({ left: ((k + n) % n) * pista.clientWidth, behavior: suave }); }
     function marcar(){ var k = actual(); [].forEach.call(mini.children, function(b, i){ b.setAttribute('aria-current', i === k ? 'true' : 'false'); }); }
-    function flecha(c, d, txt, paso){ var b = el('button', 'cm-flecha ' + c); b.type = 'button'; b.setAttribute('aria-label', txt);
-      b.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="' + d + '"/></svg>';
-      b.addEventListener('click', function(){ ir(actual() + paso); }); return b; }
     var anchoPrevio = 0, fotoVista = 0;
     pista.addEventListener('scroll', function(){ if (pista.clientWidth !== anchoPrevio) return; fotoVista = actual(); marcar(); });
     /* al girar el celular o cambiar el ancho, vuelve a encuadrar la misma foto */
     function encuadrar(){ anchoPrevio = pista.clientWidth; pista.scrollTo({ left: fotoVista * anchoPrevio, behavior: 'instant' }); marcar(); }
     if (window.ResizeObserver) new ResizeObserver(encuadrar).observe(pista); else { window.addEventListener('resize', encuadrar); setTimeout(encuadrar, 0); }
-    marco.appendChild(pista); marco.appendChild(flecha('ant', 'M11 3L5 9L11 15', 'Imagen anterior', -1)); marco.appendChild(flecha('sig', 'M7 3L13 9L7 15', 'Imagen siguiente', 1));
+    marco.appendChild(pista); marco.appendChild(boton('ant', ANT, 'Imagen anterior', function(){ ir(actual() - 1); })); marco.appendChild(boton('sig', SIG, 'Imagen siguiente', function(){ ir(actual() + 1); }));
     marco.appendChild(chapas); gal.appendChild(marco); gal.appendChild(mini);
     function ver(k){
       var v = m.versiones[k], full = m.nombre + (m.versiones.length > 1 ? ', ' + v.nombre : '');
       botones.forEach(function(b, i){ b.setAttribute('aria-pressed', i === k ? 'true' : 'false'); });
       chapas.textContent = '';
       var c1 = el('span'), c2 = el('span'); c1.appendChild(el('b', '', 'Desde ' + uf(v))); c2.textContent = CASAS.ufM2 + ' UF/m², IVA incluido'; chapas.appendChild(c1); chapas.appendChild(c2);
-      pista.textContent = ''; mini.textContent = '';
+      pista.textContent = ''; mini.textContent = ''; var grandes = [];
       v.fotos.concat(v.plantas.map(function(x){ return [x[0], x[1], true]; })).forEach(function(x, i){
         var s = el('button', 'cm-slide' + (x[2] ? ' planta' : '')), im = img(x[0], full + ': ' + x[1].toLowerCase()); s.type = 'button'; s.appendChild(im);
-        s.addEventListener('click', function(){ zi.src = im.src; zi.alt = im.alt; zoom.showModal(); }); pista.appendChild(s);
+        grandes.push({ src: im.src, alt: im.alt, titulo: full + ' · ' + x[1] });
+        s.addEventListener('click', function(){ abrirZoom(grandes, i, function(n){ fotoVista = n; pista.scrollTo({ left: n * pista.clientWidth, behavior: 'instant' }); marcar(); }); }); pista.appendChild(s);
         var b = el('button'); b.type = 'button'; b.appendChild(img(x[0], '')); b.appendChild(document.createTextNode(x[1])); b.addEventListener('click', function(){ ir(i); }); mini.appendChild(b);
       });
       mini.classList.toggle('dos-filas', pista.children.length > 5); mini.style.setProperty('--col', Math.ceil(pista.children.length / 2)); fotoVista = 0; pista.scrollLeft = 0; marcar();
