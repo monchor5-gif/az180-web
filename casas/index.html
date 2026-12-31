@@ -751,6 +751,16 @@
     main.cm { padding-right: 48px; }
     /* Ancho máximo: evita que las fichas crezcan y los renders pierdan nitidez */
     .cm > section { max-width: 960px; margin-left: auto; margin-right: auto; }
+    .cm > .cm-axos { padding: 24px 0 24px; border: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px 20px; }
+    @media (max-width: 560px) { .cm > .cm-axos { grid-template-columns: 1fr; } }
+    .cm-axo { display: block; text-align: center; text-decoration: none; color: var(--negro); }
+    .cm-axo img { width: 100%; height: auto; aspect-ratio: 2 / 1; display: block; margin-bottom: 12px; mix-blend-mode: multiply; }
+    .cm-axo strong { display: block; font-weight: 400; font-size: 1.25rem; }
+    .cm-axo span { display: block; font-size: var(--t-small); color: var(--gris); }
+    .cm-axo:hover strong { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+    .cm-axo:focus-visible { outline: 3px solid var(--verde); outline-offset: 4px; }
+    .cm-modelo { scroll-margin-top: 24px; }
+    @media (max-width: 900px) { .cm-modelo { scroll-margin-top: 140px; } }
     .cm #modelos { padding-top: 40px; border-top: 0; }
     .cm-modelo { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); background: #faf8f0; border: 1px solid var(--gris-claro); margin-bottom: 28px; }
     .cm-galeria { position: relative; min-width: 0; display: flex; flex-direction: column; }
@@ -913,6 +923,8 @@
     <a href="#modelos" class="link-cta" data-cta="casaz-ver-modelos">Ver las casas</a>
   </section>
 
+  <section class="cm-axos" id="cm-axos" aria-label="Las casas"></section>
+
   <section id="modelos" aria-label="Modelos">
     <div id="cm-lista"></div>
     <p class="cm-nota">Imágenes referenciales. Haz clic en una imagen para verla más grande.</p>
@@ -1002,15 +1014,15 @@ var CASAS = {
     { nombre: 'Casa Murta', lema: 'Una casa que crece en dos etapas', icono: 'murta', pisos: '2', proporcion: '2 / 1', precioArriba: true,
       descripcion: 'Un volumen alto de dos aguas que aloja el altillo. Puedes partir con la casa base y ampliarla cuando la necesites.',
       versiones: [
-        { nombre: 'Etapa 1 · Semilla', util: 61, construida: 68, terrazas: 16, dormitorios: '1', banos: '1', espacios: 'Estar, comedor, cocina, chiflonera y logia',
+        { nombre: 'Etapa 1 · Semilla', axo: 'axo-murta-semilla', util: 61, construida: 68, terrazas: 16, dormitorios: '1', banos: '1', espacios: 'Estar, comedor, cocina, chiflonera y logia',
           fotos: [['murta-semilla-exterior', 'Exterior'], ['murta-lateral', 'Acceso'], ['murta-semilla-estar', 'Estar'], ['murta-cocina', 'Cocina'], ['murta-dormitorio', 'Dormitorio']], plantas: [['murta-semilla-planta-1', 'Primer piso'], ['murta-semilla-planta-2', 'Altillo']] },
-        { nombre: 'Etapa 2 · Brote', util: 92, construida: 104, terrazas: 16, dormitorios: '2', banos: '2', espacios: 'Estar, comedor, cocina, chiflonera, logia y altillo con estar y escritorio',
+        { nombre: 'Etapa 2 · Brote', axo: 'axo-murta-brote', util: 92, construida: 104, terrazas: 16, dormitorios: '2', banos: '2', espacios: 'Estar, comedor, cocina, chiflonera, logia y altillo con estar y escritorio',
           fotos: [['murta-brote-exterior', 'Exterior'], ['murta-brote-contexto', 'Contexto'], ['murta-brote-posterior', 'Posterior'], ['murta-lateral', 'Acceso'], ['murta-cocina', 'Cocina'], ['murta-dormitorio', 'Dormitorio']], plantas: [['murta-brote-planta-1', 'Primer piso'], ['murta-brote-planta-2', 'Altillo']] }
       ] },
     { nombre: 'Casa Tepa', lema: 'Una casa completa desde el primer día', icono: 'tepa', pisos: '1', proporcion: '2 / 1', precioArriba: true,
       descripcion: 'Una sola planta de dos aguas, con una lucarna central que lleva luz y altura al espacio común.',
       versiones: [
-        { nombre: 'Un piso', util: 89, construida: 100, terrazas: 29, dormitorios: '2', banos: '1,5', espacios: 'Estar, comedor, cocina, chiflonera y logia',
+        { nombre: 'Un piso', axo: 'axo-tepa', util: 89, construida: 100, terrazas: 29, dormitorios: '2', banos: '1,5', espacios: 'Estar, comedor, cocina, chiflonera y logia',
           fotos: [['tepa-exterior', 'Exterior'], ['tepa-cocina', 'Cocina'], ['tepa-dormitorio', 'Dormitorio'], ['tepa-pasillo', 'Pasillo']], plantas: [['tepa-planta', 'Planta']] }
       ] }
   ],
@@ -1030,7 +1042,7 @@ var ICONOS = {
   zoom.appendChild(zi); zoom.appendChild(zc); document.body.appendChild(zoom);
   zoom.addEventListener('click', function(){ zoom.close(); });
   var suave = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-  var lista = document.getElementById('cm-lista');
+  var lista = document.getElementById('cm-lista'), axos = document.getElementById('cm-axos');
   CASAS.modelos.forEach(function(m){
     var a = el('article', 'cm-modelo'), gal = el('div', 'cm-galeria'), marco = el('div', 'cm-marco'), pista = el('div', 'cm-pista'), chapas = el('p', 'cm-chapas'), mini = el('div', 'cm-mini');
     var info = el('div', 'cm-info'), cab = el('div', 'cm-cab'), t = el('div'), ic = el('div'), desc = el('p', 'cm-desc'), dl = el('dl', 'cm-datos'), botones = [];
@@ -1076,6 +1088,13 @@ var ICONOS = {
     w.target = '_blank'; w.rel = 'noopener noreferrer'; w.setAttribute('data-cta', 'casaz-' + m.icono); w.setAttribute('aria-label', 'Consultar por ' + m.nombre);
     ac.appendChild(w); info.appendChild(desc); info.appendChild(dl); info.appendChild(ac);
     a.appendChild(info); a.appendChild(gal); lista.appendChild(a); ver(0);
+    m.versiones.forEach(function(v, k){
+      if (!v.axo) return;
+      var x = el('a', 'cm-axo'); x.href = '#' + a.id; x.setAttribute('data-cta', 'casaz-axo-' + v.axo.slice(4));
+      x.appendChild(img(v.axo, '')); x.appendChild(el('strong', '', m.nombre)); x.appendChild(el('span', '', v.nombre));
+      x.addEventListener('click', function(e){ e.preventDefault(); ver(k); a.scrollIntoView({ behavior: suave, block: 'start' }); });
+      axos.appendChild(x);
+    });
   });
   [['cm-si', CASAS.incluye], ['cm-no', CASAS.aparte]].forEach(function(x){ x[1].forEach(function(t){ document.getElementById(x[0]).appendChild(el('li', '', t)); }); });
 })();
