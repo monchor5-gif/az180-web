@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>casAZ, casas prediseñadas para el sur — Azimut 180°</title>
-  <meta name="description" content="Casas prediseñadas por Azimut 180°, con valor por m² claro desde el primer día y construcción llave en mano en Valdivia y el sur de Chile. Conoce Casa Murta y Casa Tepa." />
+  <meta name="description" content="Casas prediseñadas por Azimut 180°, con un precio claro desde el primer día y construcción llave en mano en Valdivia y el sur de Chile. Conoce Casa Murta y Casa Tepa." />
   <link rel="canonical" href="https://az180.cl/casas/" />
 
   <!-- Google Analytics -->
@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
   <meta property="og:title" content="casAZ, casas prediseñadas para el sur — Azimut 180°" />
-  <meta property="og:description" content="Casas prediseñadas por Azimut 180°, con valor por m² claro desde el primer día y construcción llave en mano en Valdivia y el sur de Chile. Conoce Casa Murta y Casa Tepa." />
+  <meta property="og:description" content="Casas prediseñadas por Azimut 180°, con un precio claro desde el primer día y construcción llave en mano en Valdivia y el sur de Chile. Conoce Casa Murta y Casa Tepa." />
   <meta property="og:image" content="https://az180.cl/casas/img/tepa-exterior.webp" />
   <meta property="og:url" content="https://az180.cl/casas/" />
   <meta property="og:type" content="website" />
@@ -944,7 +944,7 @@
   <section class="cm-hero">
     <p class="cm-marca">cas<b>AZ</b></p>
     <h1>Casas prediseñadas para el sur.</h1>
-    <p class="cm-bajada">Elige una casa ya proyectada por nuestra oficina. La adaptamos a tu terreno y la construimos llave en mano, con un valor por m² claro desde el primer día.</p>
+    <p class="cm-bajada">Elige una casa ya proyectada por nuestra oficina. La adaptamos a tu terreno y la construimos llave en mano, con un precio claro desde el primer día.</p>
     <a href="#modelos" class="link-cta" data-cta="casaz-ver-modelos">Ver las casas</a>
   </section>
 
@@ -1033,25 +1033,24 @@
 
 <script>
 /* ═══════════ DATOS EDITABLES ═══════════
-   El total se calcula solo: construida × ufM2. Imágenes en casas/img/ (sin la extensión .webp).
+   precio = total en UF, IVA incluido. Imágenes en casas/img/ (sin la extensión .webp).
    proporcion = forma del recuadro de fotos; precioArriba = precio en la esquina superior.
    Una casa con más de una versión muestra botones para elegir la etapa. */
 var CASAS = {
-  ufM2: 36,
-  notaPrecio: 'IVA incluido, según terminaciones',
+  notaPrecio: 'IVA incluido',
   modelos: [
     { nombre: 'Casa Murta', lema: 'Una casa que crece en dos etapas', icono: 'murta', proporcion: '2 / 1', precioArriba: true,
       descripcion: 'Un volumen alto de dos aguas que aloja el altillo. Puedes partir con la casa base y ampliarla cuando la necesites.',
       versiones: [
-        { nombre: 'Etapa 1 · Semilla', axo: 'axo-murta-semilla', util: 61, construida: 68, terrazas: 16, dormitorios: '1', banos: '1', altillo: 'Altillo / estar', espacios: 'Estar, comedor, cocina, chiflonera, logia y altillo con estar',
+        { nombre: 'Etapa 1 · Semilla', axo: 'axo-murta-semilla', util: 61, construida: 68, precio: 2448, terrazas: 16, dormitorios: '1', banos: '1', altillo: 'Altillo / estar', espacios: 'Estar, comedor, cocina, chiflonera, logia y altillo con estar',
           fotos: [['murta-semilla-exterior', 'Exterior'], ['murta-lateral', 'Acceso'], ['murta-semilla-estar', 'Estar'], ['murta-cocina', 'Cocina'], ['murta-dormitorio', 'Dormitorio']], plantas: [['murta-semilla-planta-1', 'Primer piso'], ['murta-semilla-planta-2', 'Altillo']] },
-        { nombre: 'Etapa 2 · Brote', axo: 'axo-murta-brote', util: 92, construida: 104, terrazas: 16, dormitorios: '2', banos: '2', altillo: 'Altillo / 2 estares', espacios: 'Estar, comedor, cocina, chiflonera, logia y altillo con dos estares',
+        { nombre: 'Etapa 2 · Brote', axo: 'axo-murta-brote', util: 92, construida: 104, precio: 3744, terrazas: 16, dormitorios: '2', banos: '2', altillo: 'Altillo / 2 estares', espacios: 'Estar, comedor, cocina, chiflonera, logia y altillo con dos estares',
           fotos: [['murta-brote-exterior', 'Exterior'], ['murta-lateral', 'Acceso'], ['murta-cocina', 'Cocina'], ['murta-dormitorio', 'Dormitorio']], plantas: [['murta-brote-planta-1', 'Primer piso'], ['murta-brote-planta-2', 'Altillo']] }
       ] },
     { nombre: 'Casa Tepa', lema: 'Una casa completa desde el primer día', icono: 'tepa', pisos: '1', proporcion: '16 / 9', precioArriba: true,
       descripcion: 'Una sola planta de dos aguas, con una lucarna central que lleva luz y altura al espacio común.',
       versiones: [
-        { nombre: 'Un piso', axo: 'axo-tepa', util: 89, construida: 100, terrazas: 29, dormitorios: '2', banos: '1,5', espacios: 'Estar, comedor, cocina, chiflonera y logia',
+        { nombre: 'Un piso', axo: 'axo-tepa', util: 89, construida: 100, precio: 3600, terrazas: 29, dormitorios: '2', banos: '1,5', espacios: 'Estar, comedor, cocina, chiflonera y logia',
           fotos: [['tepa-exterior', 'Exterior'], ['tepa-aerea', 'Vista aérea'], ['tepa-cocina', 'Cocina'], ['tepa-dormitorio', 'Dormitorio'], ['tepa-pasillo', 'Pasillo']], plantas: [['tepa-planta', 'Planta']] }
       ] }
   ],
@@ -1066,7 +1065,7 @@ var ICONOS = {
   var fmt = function(n){ return n.toLocaleString('es-CL', { useGrouping: 'always' }); };
   function el(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function img(n, alt){ var i = el('img'); i.src = 'img/' + n + '.webp'; i.alt = alt; return i; }
-  function uf(v){ return fmt(v.construida * CASAS.ufM2) + ' UF'; }
+  function uf(v){ return fmt(v.precio) + ' UF'; }
   /* Visor grande: recorre todas las imágenes de la casa con flechas, teclado o deslizando el dedo */
   function boton(c, d, txt, fn){ var b = el('button', 'cm-flecha ' + c); b.type = 'button'; b.setAttribute('aria-label', txt);
     b.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="' + d + '"/></svg>';
@@ -1108,7 +1107,7 @@ var ICONOS = {
       var v = m.versiones[k], full = m.nombre + (m.versiones.length > 1 ? ', ' + v.nombre : '');
       botones.forEach(function(b, i){ b.setAttribute('aria-pressed', i === k ? 'true' : 'false'); });
       chapas.textContent = '';
-      var c1 = el('span'), c2 = el('span'); c1.appendChild(el('b', '', 'Desde ' + uf(v))); c2.textContent = CASAS.ufM2 + ' UF/m², IVA incluido'; chapas.appendChild(c1); chapas.appendChild(c2);
+      var c1 = el('span'), c2 = el('span'); c1.appendChild(el('b', '', 'Desde ' + uf(v))); c2.textContent = CASAS.notaPrecio; chapas.appendChild(c1); chapas.appendChild(c2);
       pista.textContent = ''; mini.textContent = ''; var grandes = [];
       v.fotos.concat(v.plantas.map(function(x){ return [x[0], x[1], true]; })).forEach(function(x, i){
         var s = el('button', 'cm-slide' + (x[2] ? ' planta' : '')), im = img(x[0], full + ': ' + x[1].toLowerCase()); s.type = 'button'; s.appendChild(im);
